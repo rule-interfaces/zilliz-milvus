@@ -60,7 +60,7 @@ extension `Zilliz.Milvus.API Tests` {
         (#"{"code":100,"message":"collection not found"}"#, 100, "collection not found"),
         (#"{"code":200,"message":"partition not found"}"#, 200, "partition not found"),
     ])
-    func `an error with status 200 is thrown`(body: Swift.String, code: Int, reason: Swift.String) async {
+    func `an error with status 200 is thrown`(body: Swift.String, code: Zilliz.Milvus.Failure.Code, reason: Swift.String) async {
         let milvus = Self.answering(.ok, body)
 
         await #expect(throws: Zilliz.Milvus.Failure.refused(.ok, code: code, reason: reason)) {

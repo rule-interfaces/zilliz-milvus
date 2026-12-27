@@ -6,10 +6,10 @@ public import Zilliz
 extension Zilliz.Milvus.Failure {
     @Coded(keys: .snake, nulls: .omitted)
     @frozen public struct Explanation: JSON.Coded, Hashable, Sendable {
-        public var code: Int?
+        public var code: Zilliz.Milvus.Failure.Code?
         public var message: String?
 
-        public init(code: Int? = nil, message: String? = nil) {
+        public init(code: Zilliz.Milvus.Failure.Code? = nil, message: String? = nil) {
             self.code = code
             self.message = message
         }
