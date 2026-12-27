@@ -1,0 +1,3827 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Restful API copy",
+    "description": "",
+    "version": "1.0.0"
+  },
+  "tags": [
+    {
+      "name": "Import Operations (V2)",
+      "x-i18n": {
+        "zh-CN": {
+          "name": "Import (V2)"
+        }
+      }
+    }
+  ],
+  "paths": {
+    "/v2/vectordb/jobs/import/create": {
+      "post": {
+        "summary": "Create Import Jobs",
+        "deprecated": false,
+        "description": "This operation imports the prepared data files to a <include target=\"milvus\">Milvus instance</include><include target=\"zilliz\">Zilliz Cloud cluster</include>. To learn how to prepare your data files, read <include target=\"milvus\">[Prepare Data Import](https://milvus.io/docs/prepare-source-data.md)</include><include target=\"zilliz\">[Prepare Data Import](/docs/prepare-data-import)</include>.",
+        "x-i18n": {
+          "zh-CN": {
+            "summary": "创建导入任务",
+            "description": "本接口可将预处理好的数据文件导入到 <include target=\"milvus\">Milvus 实例</include><include target=\"zilliz\">Zilliz Cloud 集群</include>。了解如何准备数据文件，请阅读<include target=\"milvus\">《准备数据导入》</include><include target=\"zilliz\">《准备数据导入》</include>。"
+          },
+          "ja-JP": {
+            "summary": "インポートジョブを作成",
+            "description": "この操作では、準備済みのデータファイルを <include target=\"milvus\">Milvus instance</include><include target=\"zilliz\">Zilliz Cloud cluster</include> にインポートします。データファイルの準備方法については、<include target=\"milvus\">[Prepare Data Import](https://milvus.io/docs/prepare-source-data.md)</include><include target=\"zilliz\">[Prepare Data Import](/docs/prepare-data-import)</include> を参照してください。"
+          }
+        },
+        "tags": [
+          "Import Operations (V2)"
+        ],
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "The authentication token should be an API key with appropriate privileges.",
+            "required": true,
+            "example": "Bearer {{TOKEN}}",
+            "schema": {
+              "type": "string",
+              "x-added-at": "2.6.x",
+              "x-last-modified": "2.6.x",
+              "x-deprecated-since": null
+            },
+            "x-i18n": {
+              "zh-CN": {
+                "description": "认证令牌，应为具备适当权限的 API 密钥。"
+              },
+              "ja-JP": {
+                "description": "認証トークンには、適切な権限を持つ API key を使用する必要があります。"
+              }
+            },
+            "x-added-at": "2.6.x",
+            "x-last-modified": "2.6.x",
+            "x-deprecated-since": null
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "Optional idempotency key to avoid duplicate import job submissions.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "x-added-at": "2.6.x",
+              "x-last-modified": "2.6.x",
+              "x-deprecated-since": null
+            },
+            "example": "import-batch-001",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "可选幂等键，防止重复提交导入任务。"
+              },
+              "ja-JP": {
+                "description": "インポートジョブの重複送信を避けるための省略可能な冪等性キー。"
+              }
+            },
+            "x-added-at": "2.6.x",
+            "x-last-modified": "2.6.x",
+            "x-deprecated-since": null
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "x-tab-label": "Volume (Serving)",
+                    "x-include-target": [
+                      "zilliz"
+                    ],
+                    "type": "object",
+                    "properties": {
+                      "clusterId": {
+                        "type": "string",
+                        "description": "The ID of the serving cluster to which the collection belongs.\nSetting this to a non-existing cluster results in an error. You can get the cluster ID by calling the [`/v2/clusters`](/reference/restful/list-clusters-v2) endpoint, or copy the cluster ID from the [Zilliz Cloud console](/docs/on-zilliz-cloud-console).",
+                        "example": "inxx-xxxxxxxxxxxxxxxx",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "Collection 所属的服务集群 ID。设置为不存在的集群将导致错误。您可以通过调用 [`/v2/clusters`](/reference/restful/list-clusters-v2) 端点获取集群 ID，或从 [Zilliz Cloud 控制台](/docs/on-zilliz-cloud-console) 复制集群 ID。"
+                          },
+                          "ja-JP": {
+                            "description": "コレクションが属する serving cluster の ID です。\n存在しない cluster を指定するとエラーになります。cluster ID は [`/v2/clusters`](/reference/restful/list-clusters-v2) エンドポイントを呼び出して取得するか、[Zilliz Cloud console](/docs/on-zilliz-cloud-console) からコピーできます。"
+                          }
+                        },
+                        "x-admonition": [
+                          {
+                            "type": "info",
+                            "title": "Note",
+                            "content": "This applies only to serving clusters on Zilliz Cloud.",
+                            "x-i18n": {
+                              "zh-CN": {
+                                "title": "说明",
+                                "content": "仅适用于 Zilliz Cloud 上的服务集群。"
+                              },
+                              "ja-JP": {
+                                "title": "注",
+                                "content": "これは Zilliz Cloud 上の serving cluster にのみ適用されます。"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "dbName": {
+                        "type": "string",
+                        "description": "The name of the database to which the collection belongs.\nSetting this to a non-existing database results in an error.",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "Collection 所属的数据库名称。设置为不存在的数据库将导致错误。"
+                          },
+                          "ja-JP": {
+                            "description": "コレクションが属するデータベースの名前です。\n存在しないデータベースを指定するとエラーになります。"
+                          }
+                        }
+                      },
+                      "collectionName": {
+                        "type": "string",
+                        "description": "The name of the target collection.\nSetting this to a non-existing collection results in an error.",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "目标 Collection 的名称。设置为不存在的 Collection 将导致错误。"
+                          },
+                          "ja-JP": {
+                            "description": "対象のコレクション名です。\n存在しないコレクションを指定するとエラーになります。"
+                          }
+                        }
+                      },
+                      "partitionName": {
+                        "type": "string",
+                        "description": "The name of the target partition.\nSetting this to a non-existing partition results in an error.",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "目标 Partition 的名称。设置为不存在的 Partition 将导致错误。"
+                          },
+                          "ja-JP": {
+                            "description": "対象のパーティション名です。\n存在しないパーティションを指定するとエラーになります。"
+                          }
+                        }
+                      },
+                      "volumeName": {
+                        "type": "string",
+                        "description": "The name of the volume from which the data files will be uploaded. The volume must be created beforehand. For details, refer to [Create Volume](/reference/restful/create-volume-v2)",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "数据文件上传的源 volume 名称。该 volume 需事先创建。详情请参考 [创建 volume](/reference/restful/create-volume-v2)"
+                          },
+                          "ja-JP": {
+                            "description": "データファイルのアップロード元となる volume の名前です。volume は事前に作成されている必要があります。詳細は [Create Volume](/reference/restful/create-volume-v2) を参照してください"
+                          }
+                        }
+                      },
+                      "dataPaths": {
+                        "type": "array",
+                        "description": "The paths of the data files to be uploaded. The paths should be relative to the root of the specified volume.",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "待上传的数据文件路径列表。路径应相对于指定 volume 的根目录。"
+                          },
+                          "ja-JP": {
+                            "description": "アップロードするデータファイルのパスです。パスは指定した volume のルートからの相対パスである必要があります。"
+                          }
+                        },
+                        "items": {
+                          "type": "array",
+                          "description": "A list of the paths of the data files to be uploaded. Each list contains only one path.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "待上传的数据文件路径列表。每个列表包含一个路径。"
+                            },
+                            "ja-JP": {
+                              "description": "アップロードするデータファイルのパスのリストです。各リストには 1 つのパスのみを含めます。"
+                            }
+                          },
+                          "items": {
+                            "type": "string",
+                            "description": "The path of the data file to be uploaded. The path should be relative to the root of the specified volume.",
+                            "x-i18n": {
+                              "zh-CN": {
+                                "description": "待上传数据文件路径。"
+                              },
+                              "ja-JP": {
+                                "description": "アップロードするデータファイルのパスです。パスは指定した volume のルートからの相対パスである必要があります。"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "description": "One supported form of the import job creation request. Every form must specify the target `collectionName`.",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "import job 创建请求的一种受支持形式。每种形式都必须指定目标 `collectionName`。"
+                      },
+                      "ja-JP": {
+                        "description": "import job 作成リクエストでサポートされる形式の 1 つです。どの形式でも対象の `collectionName` を指定する必要があります。"
+                      }
+                    },
+                    "required": [
+                      "collectionName"
+                    ]
+                  },
+                  {
+                    "x-tab-label": "Volume (Lake-Search)",
+                    "x-include-target": [
+                      "zilliz"
+                    ],
+                    "type": "object",
+                    "properties": {
+                      "projectId": {
+                        "type": "string",
+                        "description": "The ID of the project to which the database and collection belongs.\nSetting this to a non-existing project results in an error. You can get the project ID by calling the [`/v2/projects`](/reference/restful/list-projects-v2) endpoint, or copy the project ID from the [Zilliz Cloud console](/docs/on-zilliz-cloud-console).",
+                        "example": "proj-xxxxxxxxxxxxxxxx",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "Database 和 Collection 所属的项目 ID。设置为不存在的项目将导致错误。您可以通过调用 [`/v2/projects`](/reference/restful/list-projects-v2) 端点获取项目 ID，或从 [Zilliz Cloud 控制台](/docs/on-zilliz-cloud-console) 复制项目 ID。"
+                          },
+                          "ja-JP": {
+                            "description": "データベースおよびコレクションが属する project の ID です。\n存在しない project を指定するとエラーになります。project ID は [`/v2/projects`](/reference/restful/list-projects-v2) エンドポイントを呼び出して取得するか、[Zilliz Cloud console](/docs/on-zilliz-cloud-console) からコピーできます。"
+                          }
+                        },
+                        "x-admonition": [
+                          {
+                            "type": "info",
+                            "title": "Note",
+                            "content": "This applies only to Lake-Search clusters and databases on Zilliz Cloud.",
+                            "x-i18n": {
+                              "zh-CN": {
+                                "title": "说明",
+                                "content": "仅适用于 Zilliz Cloud 上的湖检索型集群和数据库。"
+                              },
+                              "ja-JP": {
+                                "title": "注",
+                                "content": "これは Zilliz Cloud 上の Lake-Search クラスタおよびデータベースにのみ適用されます。"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "regionId": {
+                        "type": "string",
+                        "description": "The ID of the region to which the database and collection belongs.\nSetting this to a non-existing region results in an error. You can get the region ID by calling the [`/v2/regions`](/reference/restful/list-cloud-regions-v2) endpoint, or copy the region ID from the [Zilliz Cloud console](/docs/on-zilliz-cloud-console).",
+                        "example": "aws-us-west-2",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "Database 和 Collection 所属的地域 ID。设置为不存在的地域将导致错误。您可以通过调用 [`/v2/regions`](/reference/restful/list-cloud-regions-v2) 端点获取地域 ID，或从 [Zilliz Cloud 控制台](/docs/on-zilliz-cloud-console) 复制地域 ID。",
+                            "example": "ali-cn-hangzhou"
+                          },
+                          "ja-JP": {
+                            "description": "データベースおよびコレクションが属する region の ID です。\n存在しない region を指定するとエラーになります。region ID は [`/v2/regions`](/reference/restful/list-cloud-regions-v2) エンドポイントを呼び出して取得するか、[Zilliz Cloud console](/docs/on-zilliz-cloud-console) からコピーできます。"
+                          }
+                        },
+                        "x-admonition": [
+                          {
+                            "type": "info",
+                            "title": "Note",
+                            "content": "This applies only to Lake-Search clusters and databases on Zilliz Cloud.",
+                            "x-i18n": {
+                              "zh-CN": {
+                                "title": "说明",
+                                "content": "仅适用于 Zilliz Cloud 上的湖检索型集群和数据库。"
+                              },
+                              "ja-JP": {
+                                "title": "注",
+                                "content": "これは Zilliz Cloud 上の Lake-Search クラスタおよびデータベースにのみ適用されます。"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "dbName": {
+                        "type": "string",
+                        "description": "The name of the database to which the collection belongs.\nSetting this to a non-existing database results in an error.",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "Collection 所属的数据库名称。设置为不存在的数据库将导致错误。"
+                          },
+                          "ja-JP": {
+                            "description": "コレクションが属するデータベースの名前です。\n存在しないデータベースを指定するとエラーになります。"
+                          }
+                        }
+                      },
+                      "collectionName": {
+                        "type": "string",
+                        "description": "The name of the target collection.\nSetting this to a non-existing collection results in an error.",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "目标 Collection 的名称。设置为不存在的 Collection 将导致错误。"
+                          },
+                          "ja-JP": {
+                            "description": "対象のコレクション名です。\n存在しないコレクションを指定するとエラーになります。"
+                          }
+                        }
+                      },
+                      "partitionName": {
+                        "type": "string",
+                        "description": "The name of the target partition.\nSetting this to a non-existing partition results in an error.",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "目标 Partition 的名称。设置为不存在的 Partition 将导致错误。"
+                          },
+                          "ja-JP": {
+                            "description": "対象のパーティション名です。\n存在しないパーティションを指定するとエラーになります。"
+                          }
+                        }
+                      },
+                      "volumeName": {
+                        "type": "string",
+                        "description": "The name of the volume from which the data files will be uploaded. The volume must be created beforehand. For details, refer to [Create Volume](/reference/restful/create-volume-v2)",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "数据文件上传的源 volume 名称。该 volume 需事先创建。详情请参考 [创建 volume](/reference/restful/create-volume-v2)"
+                          },
+                          "ja-JP": {
+                            "description": "データファイルのアップロード元となる volume の名前です。volume は事前に作成されている必要があります。詳細は [Create Volume](/reference/restful/create-volume-v2) を参照してください"
+                          }
+                        }
+                      },
+                      "dataPaths": {
+                        "type": "array",
+                        "description": "The paths of the data files to be uploaded. The paths should be relative to the root of the specified volume.",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "待上传的数据文件路径列表。路径应相对于指定 volume 的根目录。"
+                          },
+                          "ja-JP": {
+                            "description": "アップロードするデータファイルのパスです。パスは指定した volume のルートからの相対パスである必要があります。"
+                          }
+                        },
+                        "items": {
+                          "type": "array",
+                          "description": "A list of the paths of the data files to be uploaded. Each list contains only one path.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "待上传的数据文件路径列表。每个列表包含一个路径。"
+                            },
+                            "ja-JP": {
+                              "description": "アップロードするデータファイルのパスのリストです。各リストには 1 つのパスのみを含めます。"
+                            }
+                          },
+                          "items": {
+                            "type": "string",
+                            "description": "The path of the data file to be uploaded. The path should be relative to the root of the specified volume.",
+                            "x-i18n": {
+                              "zh-CN": {
+                                "description": "待上传数据文件路径。"
+                              },
+                              "ja-JP": {
+                                "description": "アップロードするデータファイルのパスです。パスは指定した volume のルートからの相対パスである必要があります。"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "description": "One supported form of the import job creation request. Every form must specify the target `collectionName`.",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "import job 创建请求的一种受支持形式。每种形式都必须指定目标 `collectionName`。"
+                      },
+                      "ja-JP": {
+                        "description": "import job 作成リクエストでサポートされる形式の 1 つです。どの形式でも対象の `collectionName` を指定する必要があります。"
+                      }
+                    },
+                    "required": [
+                      "collectionName"
+                    ]
+                  },
+                  {
+                    "x-tab-label": "External storage (Serving)",
+                    "type": "object",
+                    "properties": {
+                      "clusterId": {
+                        "type": "string",
+                        "description": "The ID of the serving cluster to which the collection belongs.\nSetting this to a non-existing cluster results in an error. You can get the cluster ID by calling the [`/v2/clusters`](/reference/restful/list-clusters-v2) endpoint, or copy the cluster ID from the [Zilliz Cloud console](/docs/on-zilliz-cloud-console).",
+                        "example": "inxx-xxxxxxxxxxxxxxxx",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "Collection 所属的服务集群 ID。设置为不存在的服务集群将导致错误。您可以通过调用 [`/v2/clusters`](/reference/restful/list-clusters-v2) 端点获取集群 ID，或从 [Zilliz Cloud 控制台](/docs/on-zilliz-cloud-console) 复制集群 ID。"
+                          },
+                          "ja-JP": {
+                            "description": "コレクションが属する serving cluster の ID です。\n存在しない cluster を指定するとエラーになります。cluster ID は [`/v2/clusters`](/reference/restful/list-clusters-v2) エンドポイントを呼び出して取得するか、[Zilliz Cloud console](/docs/on-zilliz-cloud-console) からコピーできます。"
+                          }
+                        },
+                        "x-admonition": [
+                          {
+                            "type": "info",
+                            "title": "Note",
+                            "content": "This applies only to serving clusters on Zilliz Cloud.",
+                            "x-i18n": {
+                              "zh-CN": {
+                                "title": "说明",
+                                "content": "仅适用于 Zilliz Cloud 上的服务集群。"
+                              },
+                              "ja-JP": {
+                                "title": "注",
+                                "content": "これは Zilliz Cloud 上の serving cluster にのみ適用されます。"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "dbName": {
+                        "type": "string",
+                        "description": "The name of the database to which the collection belongs.\nSetting this to a non-existing database results in an error.",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "Collection 所属的数据库名称。设置为不存在的数据库将导致错误。"
+                          },
+                          "ja-JP": {
+                            "description": "コレクションが属するデータベースの名前です。\n存在しないデータベースを指定するとエラーになります。"
+                          }
+                        }
+                      },
+                      "collectionName": {
+                        "type": "string",
+                        "description": "The name of the target collection.\nSetting this to a non-existing collection results in an error.",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "目标 Collection 的名称。设置为不存在的 Collection 将导致错误。"
+                          },
+                          "ja-JP": {
+                            "description": "対象のコレクション名です。\n存在しないコレクションを指定するとエラーになります。"
+                          }
+                        }
+                      },
+                      "partitionName": {
+                        "type": "string",
+                        "description": "The name of the target partition.\nSetting this to a non-existing partition results in an error.",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "目标 Partition 的名称。设置为不存在的 Partition 将导致错误。"
+                          },
+                          "ja-JP": {
+                            "description": "対象のパーティション名です。\n存在しないパーティションを指定するとエラーになります。"
+                          }
+                        }
+                      },
+                      "options": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "object",
+                          "description": "Bulk-import options for this import job. The object carries the settings that apply to the import request.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "此导入作业的批量导入选项。该对象包含适用于导入请求的设置。"
+                            },
+                            "ja-JP": {
+                              "description": "このインポートジョブの一括インポートオプション。このオブジェクトには、インポートリクエストに適用される設定が含まれます。"
+                            }
+                          }
+                        },
+                        "description": "Bulk-import options.",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "批量导入任务选项设置。"
+                          },
+                          "ja-JP": {
+                            "description": "一括インポートのオプションです。"
+                          }
+                        }
+                      },
+                      "objectUrl": {
+                        "type": "string",
+                        "description": "The URL of the object to import. This URL should be accessible to the S3-compatible object storage service, such as AWS S3, GCS, Azure blob storage.",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "待导入数据的 URL。该 URL 应来自与诸如阿里云 OSS 或腾讯云 COS 等与 MinIO S3 兼容的对象存储服务。"
+                          },
+                          "ja-JP": {
+                            "description": "インポートするオブジェクトの URL です。この URL は、AWS S3、GCS、Azure blob storage などの S3 互換オブジェクトストレージサービスからアクセス可能である必要があります。"
+                          }
+                        }
+                      },
+                      "objectUrls": {
+                        "type": "array",
+                        "description": "The URLs of the objects to import. <br/>Applicable formats and how to import multiple objects in one job are as follows:<ul><li><a href=\"https://docs.zilliz.com/docs/data-import-parquet#import-data\">Parquet</a></li><li><a href=\"https://docs.zilliz.com/docs/data-import-json#import-data\">JSON</a></li><li><a href=\"https://docs.zilliz.com/docs/data-import-numpy#import-data\">NumPy</a></li></ul>",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "待批量导入的对象 URL列表。<br/>当前支持的文件类型及如何在同一个任务中批量导入多个相同类型的数据文件，可参考：<ul><li><a href=\"https://docs.zilliz.com.cn/docs/data-import-parquet#import-data\">Parquet</a></li><li><a href=\"https://docs.zilliz.com.cn/docs/data-import-json#import-data\">JSON</a></li><li><a href=\"https://docs.zilliz.com.cn/docs/data-import-numpy#import-data\">NumPy</a></li></ul>"
+                          },
+                          "ja-JP": {
+                            "description": "インポートするオブジェクトの URL です。<br/>適用可能な形式と、1 つのジョブで複数オブジェクトをインポートする方法は次のとおりです。<ul><li><a href=\"https://docs.zilliz.com/docs/data-import-parquet#import-data\">Parquet</a></li><li><a href=\"https://docs.zilliz.com/docs/data-import-json#import-data\">JSON</a></li><li><a href=\"https://docs.zilliz.com/docs/data-import-numpy#import-data\">NumPy</a></li></ul>"
+                          }
+                        },
+                        "items": {
+                          "type": "array",
+                          "description": "A list of the URL to the data file containing a batch of entities to import. <br/>Each list contains only one URL.",
+                          "items": {
+                            "type": "string",
+                            "description": "待导入 Entity 所在的数据文件或文件夹 URL。",
+                            "x-i18n": {
+                              "zh-CN": {
+                                "description": "包含待导入 Entity 的数据文件 URL。每个 URL 独占一个列表。"
+                              },
+                              "ja-JP": {
+                                "description": "インポート対象の Entity が含まれるデータファイルまたはフォルダの URL です。"
+                              }
+                            }
+                          },
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "待导入 Entity 所在的数据文件或文件夹 URL 列表。每个 列表包含一个 URL。"
+                            },
+                            "ja-JP": {
+                              "description": "インポートする Entity のバッチを含むデータファイルの URL のリストです。<br/>各リストには 1 つの URL のみを含めます。"
+                            }
+                          }
+                        }
+                      },
+                      "accessKey": {
+                        "type": "string",
+                        "description": "The access key of the object storage service.",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "对象存储服务的访问密钥 (AK)。"
+                          },
+                          "ja-JP": {
+                            "description": "オブジェクトストレージサービスの access key です。"
+                          }
+                        }
+                      },
+                      "secretKey": {
+                        "type": "string",
+                        "description": "The secret access key of the object storage service.",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "对象存储服务的访问密钥 (SK)。"
+                          },
+                          "ja-JP": {
+                            "description": "オブジェクトストレージサービスの secret access key です。"
+                          }
+                        }
+                      },
+                      "token": {
+                        "type": "string",
+                        "description": "A temporary token for you to access the object storage service. The token name and the way to obtain it may vary with cloud providers. For details, refer to [the FAQ](/docs/faq-data-import#can-i-use-session-tokens-when-importing-data-from-an-object-storage-service).",
+                        "x-i18n": {
+                          "ja-JP": {
+                            "description": "オブジェクトストレージサービスにアクセスするための一時トークンです。トークン名と取得方法は cloud provider によって異なる場合があります。詳細は [the FAQ](/docs/faq-data-import#can-i-use-session-tokens-when-importing-data-from-an-object-storage-service) を参照してください。"
+                          }
+                        }
+                      },
+                      "stageName": {
+                        "type": "string",
+                        "description": "Name of the stage to import from.",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "导入来源 Stage 的名称。"
+                          },
+                          "ja-JP": {
+                            "description": "インポート元のステージの名前。"
+                          }
+                        }
+                      }
+                    },
+                    "x-include-target": [
+                      "zilliz"
+                    ],
+                    "description": "One supported form of the import job creation request. Every form must specify the target `collectionName`.",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "import job 创建请求的一种受支持形式。每种形式都必须指定目标 `collectionName`。"
+                      },
+                      "ja-JP": {
+                        "description": "import job 作成リクエストでサポートされる形式の 1 つです。どの形式でも対象の `collectionName` を指定する必要があります。"
+                      }
+                    },
+                    "required": [
+                      "collectionName"
+                    ]
+                  },
+                  {
+                    "x-tab-label": "External storage (Lake-Search)",
+                    "type": "object",
+                    "properties": {
+                      "projectId": {
+                        "type": "string",
+                        "description": "The ID of the project to which the database and collection belongs.\nSetting this to a non-existing project results in an error. You can get the project ID by calling the [`/v2/projects`](/reference/restful/list-projects-v2) endpoint, or copy the project ID from the [Zilliz Cloud console](/docs/on-zilliz-cloud-console).",
+                        "example": "proj-xxxxxxxxxxxxxxxx",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "Database 和 Collection 所属的项目 ID。设置为不存在的项目将导致错误。您可以通过调用 [`/v2/projects`](/reference/restful/list-projects-v2) 端点获取项目 ID，或从 [Zilliz Cloud 控制台](/docs/on-zilliz-cloud-console) 复制项目 ID。"
+                          },
+                          "ja-JP": {
+                            "description": "データベースおよびコレクションが属する project の ID です。\n存在しない project を指定するとエラーになります。project ID は [`/v2/projects`](/reference/restful/list-projects-v2) エンドポイントを呼び出して取得するか、[Zilliz Cloud console](/docs/on-zilliz-cloud-console) からコピーできます。"
+                          }
+                        },
+                        "x-admonition": [
+                          {
+                            "type": "info",
+                            "title": "Note",
+                            "content": "This applies only to Lake-Search clusters and databases on Zilliz Cloud.",
+                            "x-i18n": {
+                              "zh-CN": {
+                                "title": "说明",
+                                "content": "仅适用于 Zilliz Cloud 上的湖检索型集群和数据库。"
+                              },
+                              "ja-JP": {
+                                "title": "注",
+                                "content": "これは Zilliz Cloud 上の Lake-Search クラスタおよびデータベースにのみ適用されます。"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "regionId": {
+                        "type": "string",
+                        "description": "The ID of the region to which the database and collection belongs.\nSetting this to a non-existing region results in an error. You can get the region ID by calling the [`/v2/regions`](/reference/restful/list-cloud-regions-v2) endpoint, or copy the region ID from the [Zilliz Cloud console](/docs/on-zilliz-cloud-console).",
+                        "example": "aws-us-west-2",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "Database 和 Collection 所属的地域 ID。设置为不存在的地域将导致错误。您可以通过调用 [`/v2/regions`](/reference/restful/list-cloud-regions-v2) 端点获取地域 ID，或从 [Zilliz Cloud 控制台](/docs/on-zilliz-cloud-console) 复制地域 ID。",
+                            "example": "ali-cn-hangzhou"
+                          },
+                          "ja-JP": {
+                            "description": "データベースおよびコレクションが属する region の ID です。\n存在しない region を指定するとエラーになります。region ID は [`/v2/regions`](/reference/restful/list-cloud-regions-v2) エンドポイントを呼び出して取得するか、[Zilliz Cloud console](/docs/on-zilliz-cloud-console) からコピーできます。"
+                          }
+                        },
+                        "x-admonition": [
+                          {
+                            "type": "info",
+                            "title": "Note",
+                            "content": "This applies only to Lake-Search clusters and databases on Zilliz Cloud.",
+                            "x-i18n": {
+                              "zh-CN": {
+                                "title": "说明",
+                                "content": "仅适用于 Zilliz Cloud 上的湖检索型集群和数据库。"
+                              },
+                              "ja-JP": {
+                                "title": "注",
+                                "content": "これは Zilliz Cloud 上の Lake-Search クラスタおよびデータベースにのみ適用されます。"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "dbName": {
+                        "type": "string",
+                        "description": "The name of the database to which the collection belongs.\nSetting this to a non-existing database results in an error.",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "Collection 所属的数据库名称。设置为不存在的数据库将导致错误。"
+                          },
+                          "ja-JP": {
+                            "description": "コレクションが属するデータベースの名前です。\n存在しないデータベースを指定するとエラーになります。"
+                          }
+                        }
+                      },
+                      "collectionName": {
+                        "type": "string",
+                        "description": "The name of the target collection.\nSetting this to a non-existing collection results in an error.",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "目标 Collection 的名称。设置为不存在的 Collection 将导致错误。"
+                          },
+                          "ja-JP": {
+                            "description": "対象のコレクション名です。\n存在しないコレクションを指定するとエラーになります。"
+                          }
+                        }
+                      },
+                      "partitionName": {
+                        "type": "string",
+                        "description": "The name of the target partition.\nSetting this to a non-existing partition results in an error.",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "目标 Partition 的名称。设置为不存在的 Partition 将导致错误。"
+                          },
+                          "ja-JP": {
+                            "description": "対象パーティションの名前です。\n存在しないパーティションを指定するとエラーになります。"
+                          }
+                        }
+                      },
+                      "options": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "object",
+                          "description": "Bulk-import options for this import job. The object carries the settings that apply to the import request.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "此导入作业的批量导入选项。该对象包含适用于导入请求的设置。"
+                            },
+                            "ja-JP": {
+                              "description": "このインポートジョブの一括インポートオプション。このオブジェクトには、インポートリクエストに適用される設定が含まれます。"
+                            }
+                          }
+                        },
+                        "description": "Bulk-import options.",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "批量导入任务选项设置。"
+                          },
+                          "ja-JP": {
+                            "description": "一括インポートオプションです。"
+                          }
+                        }
+                      },
+                      "objectUrl": {
+                        "type": "string",
+                        "description": "The URL of the object to import. This URL should be accessible to the S3-compatible object storage service, such as AWS S3, GCS, Azure blob storage.",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "待导入数据的 URL。该 URL 应来自与诸如阿里云 OSS 或腾讯云 COS 等与 MinIO S3 兼容的对象存储服务。"
+                          },
+                          "ja-JP": {
+                            "description": "インポートするオブジェクトの URL です。この URL は、AWS S3、GCS、Azure blob storage などの S3 互換オブジェクトストレージサービスからアクセス可能である必要があります。"
+                          }
+                        }
+                      },
+                      "objectUrls": {
+                        "type": "array",
+                        "description": "The URLs of the objects to import. <br/>Applicable formats and how to import multiple objects in one job are as follows:<ul><li><a href=\"https://docs.zilliz.com/docs/data-import-parquet#import-data\">Parquet</a></li><li><a href=\"https://docs.zilliz.com/docs/data-import-json#import-data\">JSON</a></li><li><a href=\"https://docs.zilliz.com/docs/data-import-numpy#import-data\">NumPy</a></li></ul>",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "待批量导入的对象 URL列表。<br/>当前支持的文件类型及如何在同一个任务中批量导入多个相同类型的数据文件，可参考：<ul><li><a href=\"https://docs.zilliz.com.cn/docs/data-import-parquet#import-data\">Parquet</a></li><li><a href=\"https://docs.zilliz.com.cn/docs/data-import-json#import-data\">JSON</a></li><li><a href=\"https://docs.zilliz.com.cn/docs/data-import-numpy#import-data\">NumPy</a></li></ul>"
+                          },
+                          "ja-JP": {
+                            "description": "インポートするオブジェクトの URL です。<br/>適用可能な形式と、1 つのジョブで複数のオブジェクトをインポートする方法は次のとおりです。<ul><li><a href=\"https://docs.zilliz.com/docs/data-import-parquet#import-data\">Parquet</a></li><li><a href=\"https://docs.zilliz.com/docs/data-import-json#import-data\">JSON</a></li><li><a href=\"https://docs.zilliz.com/docs/data-import-numpy#import-data\">NumPy</a></li></ul>"
+                          }
+                        },
+                        "items": {
+                          "type": "array",
+                          "description": "A list of the URL to the data file containing a batch of entities to import. <br/>Each list contains only one URL.",
+                          "items": {
+                            "type": "string",
+                            "description": "待导入 Entity 所在的数据文件或文件夹 URL。",
+                            "x-i18n": {
+                              "zh-CN": {
+                                "description": "包含待导入 Entity 的数据文件 URL。每个 URL 独占一个列表。"
+                              },
+                              "ja-JP": {
+                                "description": "インポートする Entity が含まれるデータファイルまたはフォルダーの URL です。"
+                              }
+                            }
+                          },
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "待导入 Entity 所在的数据文件或文件夹 URL 列表。每个 列表包含一个 URL。"
+                            },
+                            "ja-JP": {
+                              "description": "インポートするエンティティのバッチを含むデータファイルへの URL のリストです。<br/>各リストには 1 つの URL のみを含めます。"
+                            }
+                          }
+                        }
+                      },
+                      "accessKey": {
+                        "type": "string",
+                        "description": "The access key of the object storage service.",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "对象存储服务的访问密钥 (AK)。"
+                          },
+                          "ja-JP": {
+                            "description": "オブジェクトストレージサービスの access key です。"
+                          }
+                        }
+                      },
+                      "secretKey": {
+                        "type": "string",
+                        "description": "The secret access key of the object storage service.",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "对象存储服务的访问密钥 (SK)。"
+                          },
+                          "ja-JP": {
+                            "description": "オブジェクトストレージサービスの secret access key です。"
+                          }
+                        }
+                      },
+                      "token": {
+                        "type": "string",
+                        "description": "A temporary token for you to access the object storage service. The token name and the way to obtain it may vary with cloud providers. For details, refer to [the FAQ](/docs/faq-data-import#can-i-use-session-tokens-when-importing-data-from-an-object-storage-service).",
+                        "x-i18n": {
+                          "ja-JP": {
+                            "description": "オブジェクトストレージサービスにアクセスするための一時トークンです。トークン名と取得方法はクラウドプロバイダーによって異なる場合があります。詳細は、[the FAQ](/docs/faq-data-import#can-i-use-session-tokens-when-importing-data-from-an-object-storage-service) を参照してください。"
+                          }
+                        }
+                      },
+                      "stageName": {
+                        "type": "string",
+                        "description": "Name of the stage to import from.",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "导入来源 Stage 的名称。"
+                          },
+                          "ja-JP": {
+                            "description": "インポート元のステージの名前。"
+                          }
+                        }
+                      }
+                    },
+                    "x-include-target": [
+                      "zilliz"
+                    ],
+                    "description": "One supported form of the import job creation request. Every form must specify the target `collectionName`.",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "import job 创建请求的一种受支持形式。每种形式都必须指定目标 `collectionName`。"
+                      },
+                      "ja-JP": {
+                        "description": "import job 作成リクエストでサポートされる形式の 1 つです。どの形式でも対象の `collectionName` を指定する必要があります。"
+                      }
+                    },
+                    "required": [
+                      "collectionName"
+                    ]
+                  },
+                  {
+                    "x-tab-label": "Object storage files",
+                    "x-include-target": [
+                      "milvus"
+                    ],
+                    "type": "object",
+                    "properties": {
+                      "dbName": {
+                        "type": "string",
+                        "description": "The name of the database to which the collection belongs.\nSetting this to a non-existing database results in an error.",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "Collection 所属的数据库名称。设置为不存在的数据库将导致错误。"
+                          },
+                          "ja-JP": {
+                            "description": "コレクションが属するデータベースの名前です。\n存在しないデータベースを指定するとエラーになります。"
+                          }
+                        },
+                        "x-added-at": "2.6.x",
+                        "x-last-modified": "2.6.x",
+                        "x-deprecated-since": null
+                      },
+                      "collectionName": {
+                        "type": "string",
+                        "description": "The name of the target collection.\nSetting this to a non-existing collection results in an error.",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "目标 Collection 的名称。设置为不存在的 Collection 将导致错误。"
+                          },
+                          "ja-JP": {
+                            "description": "対象のコレクション名です。\n存在しないコレクションを指定するとエラーになります。"
+                          }
+                        },
+                        "x-added-at": "2.6.x",
+                        "x-last-modified": "2.6.x",
+                        "x-deprecated-since": null
+                      },
+                      "partitionName": {
+                        "type": "string",
+                        "description": "The name of the target partition.\nSetting this to a non-existing partition results in an error.",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "目标 Partition 的名称。设置为不存在的 Partition 将导致错误。"
+                          },
+                          "ja-JP": {
+                            "description": "対象のパーティション名です。\n存在しないパーティションを指定するとエラーになります。"
+                          }
+                        },
+                        "x-added-at": "2.6.x",
+                        "x-last-modified": "2.6.x",
+                        "x-deprecated-since": null
+                      },
+                      "files": {
+                        "type": "array",
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "description": "A list of file paths, relative to the root of your Milvus bucket on the MinIO instance shipped along with the Milvus instance.",
+                            "x-i18n": {
+                              "zh-CN": {
+                                "description": "文件路径列表，列表中的路径均需位于 MinIO 实例上 Milvus 附带的 Milvus 根目录。"
+                              },
+                              "ja-JP": {
+                                "description": "Milvus instance とともに提供される MinIO instance 上の Milvus bucket のルートからの相対パスで指定する、ファイルパスのリストです。"
+                              }
+                            },
+                            "x-added-at": "2.6.x",
+                            "x-last-modified": "2.6.x",
+                            "x-deprecated-since": null
+                          },
+                          "description": "A sub-list that contains a single JSON or Parquet file, or a set of NumPy files.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "包含单个 JSON 文件, Parquet 文件或一组 NumPy 文件的子列表。"
+                            },
+                            "ja-JP": {
+                              "description": "1 つの JSON または Parquet ファイル、あるいは一連の NumPy ファイルを含むサブリストです。"
+                            }
+                          },
+                          "x-added-at": "2.6.x",
+                          "x-last-modified": "2.6.x",
+                          "x-deprecated-since": null
+                        },
+                        "description": "The files that contain the data to import. The files should reside within the Milvus bucket on the MinIO instance deployed along with your Milvus instance.",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "包含待导入数据的文件。这些文件均应位于 MinIO 实例上 Milvus 部署的 Milvus 根目录下。"
+                          },
+                          "ja-JP": {
+                            "description": "インポートするデータを含むファイルです。これらのファイルは、Milvus instance とともにデプロイされた MinIO instance 上の Milvus bucket 内に存在している必要があります。"
+                          }
+                        },
+                        "x-added-at": "2.6.x",
+                        "x-last-modified": "2.6.x",
+                        "x-deprecated-since": null
+                      },
+                      "options": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "object",
+                          "description": "Bulk-import options for this import job. The object carries the settings that apply to the import request.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "此导入作业的批量导入选项。该对象包含适用于导入请求的设置。"
+                            },
+                            "ja-JP": {
+                              "description": "このインポートジョブの一括インポートオプション。このオブジェクトには、インポートリクエストに適用される設定が含まれます。"
+                            }
+                          }
+                        },
+                        "description": "Bulk-import options.",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "批量导入任务选项设置。"
+                          },
+                          "ja-JP": {
+                            "description": "一括インポートのオプションです。"
+                          }
+                        },
+                        "x-added-at": "2.6.x",
+                        "x-last-modified": "2.6.x",
+                        "x-deprecated-since": null
+                      }
+                    },
+                    "x-added-at": "2.6.x",
+                    "x-last-modified": "2.6.x",
+                    "x-deprecated-since": null,
+                    "description": "One supported form of the import job creation request. Every form must specify the target `collectionName`.",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "import job 创建请求的一种受支持形式。每种形式都必须指定目标 `collectionName`。"
+                      },
+                      "ja-JP": {
+                        "description": "import job 作成リクエストでサポートされる形式の 1 つです。どの形式でも対象の `collectionName` を指定する必要があります。"
+                      }
+                    },
+                    "required": [
+                      "collectionName",
+                      "files"
+                    ]
+                  }
+                ],
+                "x-added-at": "2.6.x",
+                "x-last-modified": "2.6.x",
+                "x-deprecated-since": null,
+                "description": "The request body for creating an import job that loads data into a Collection.",
+                "x-i18n": {
+                  "zh-CN": {
+                    "description": "用于创建将数据导入 Collection 的 import job 的请求体。"
+                  },
+                  "ja-JP": {
+                    "description": "Collection にデータをロードする import job を作成するためのリクエストボディ。"
+                  }
+                }
+              },
+              "examples": {
+                "1": {
+                  "summary": "use external storage",
+                  "x-target-request": "OPTION 2",
+                  "x-include-target": [
+                    "milvus"
+                  ],
+                  "value": {
+                    "files": [
+                      [
+                        "/d1782fa1-6b65-4ff3-b05a-43a436342445/1.json"
+                      ],
+                      [
+                        "/2a12dea7-2eff-4b34-97b6-9554063fd791/1/id.npy",
+                        "/2a12dea7-2eff-4b34-97b6-9554063fd791/1/vector.npy",
+                        "/2a12dea7-2eff-4b34-97b6-9554063fd791/1/$meta.npy"
+                      ],
+                      [
+                        "/a6fb2d1c-7b1b-427c-a8a3-178944e3b66d/1.parquet"
+                      ]
+                    ],
+                    "collectionName": "quick_setup"
+                  }
+                },
+                "2": {
+                  "summary": "object storage (serving)",
+                  "x-target-request": "OPTION 3",
+                  "x-include-target": [
+                    "zilliz"
+                  ],
+                  "x-target-lang": "en-US",
+                  "value": {
+                    "clusterId": "inxx-xxxxxxxxxxxxxxx",
+                    "dbName": "default",
+                    "collectionName": "medium_articles",
+                    "partitionName": "",
+                    "objectUrls": [
+                      [
+                        "https://s3.<region>.amazonaws.com/publicdataset.zillizcloud.com/medium_articles_2020_dpr/medium_articles_2020_dpr.json"
+                      ]
+                    ],
+                    "accessKey": "",
+                    "secretKey": ""
+                  }
+                },
+                "3": {
+                  "summary": "volume (serving)",
+                  "x-target-request": "OPTION 1",
+                  "x-include-target": [
+                    "zilliz"
+                  ],
+                  "x-target-lang": "en-US",
+                  "value": {
+                    "clusterId": "inxx-xxxxxxxxxxxxxxx",
+                    "dbName": "default",
+                    "collectionName": "medium_articles",
+                    "partitionName": "",
+                    "volumeName": "my_volume",
+                    "dataPaths": [
+                      [
+                        "json-folder/1.json"
+                      ]
+                    ]
+                  }
+                },
+                "4": {
+                  "summary": "object storage (on-demand)",
+                  "x-target-request": "OPTION 4",
+                  "x-include-target": [
+                    "zilliz"
+                  ],
+                  "x-target-lang": "en-US",
+                  "value": {
+                    "projectId": "proj-xxxxxxxxxxxxxxx",
+                    "regionId": "ali-cn-hangzhou",
+                    "dbName": "default",
+                    "collectionName": "medium_articles",
+                    "partitionName": "",
+                    "objectUrls": [
+                      [
+                        "https://s3.<region>.amazonaws.com/publicdataset.zillizcloud.com/medium_articles_2020_dpr/medium_articles_2020_dpr.json"
+                      ]
+                    ],
+                    "accessKey": "",
+                    "secretKey": ""
+                  }
+                },
+                "5": {
+                  "summary": "volume (on-demand)",
+                  "x-target-request": "OPTION 2",
+                  "x-include-target": [
+                    "zilliz"
+                  ],
+                  "x-target-lang": "en-US",
+                  "value": {
+                    "projectId": "proj-xxxxxxxxxxxxxxx",
+                    "regionId": "ali-cn-hangzhou",
+                    "dbName": "default",
+                    "collectionName": "medium_articles",
+                    "partitionName": "",
+                    "volumeName": "my_volume",
+                    "dataPaths": [
+                      [
+                        "json-folder/1.json"
+                      ]
+                    ]
+                  }
+                },
+                "6": {
+                  "summary": "object storage (serving)",
+                  "x-target-request": "OPTION 3",
+                  "x-include-target": [
+                    "zilliz"
+                  ],
+                  "x-target-lang": "zh-CN",
+                  "value": {
+                    "clusterId": "inxx-xxxxxxxxxxxxxxx",
+                    "dbName": "default",
+                    "collectionName": "medium_articles",
+                    "partitionName": "",
+                    "objectUrls": [
+                      [
+                        "https://oss.<region>.aliyuncs.com/publicdataset.zillizcloud.com/medium_articles_2020_dpr/medium_articles_2020_dpr.json"
+                      ]
+                    ],
+                    "accessKey": "",
+                    "secretKey": ""
+                  }
+                },
+                "7": {
+                  "summary": "volume (serving)",
+                  "x-target-request": "OPTION 1",
+                  "x-include-target": [
+                    "zilliz"
+                  ],
+                  "x-target-lang": "zh-CN",
+                  "value": {
+                    "clusterId": "inxx-xxxxxxxxxxxxxxx",
+                    "dbName": "default",
+                    "collectionName": "medium_articles",
+                    "partitionName": "",
+                    "volumeName": "my_volume",
+                    "dataPaths": [
+                      [
+                        "json-folder/1.json"
+                      ]
+                    ]
+                  }
+                },
+                "8": {
+                  "summary": "object storage (on-demand)",
+                  "x-target-request": "OPTION 4",
+                  "x-include-target": [
+                    "zilliz"
+                  ],
+                  "x-target-lang": "zh-CN",
+                  "value": {
+                    "projectId": "proj-xxxxxxxxxxxxxxx",
+                    "regionId": "ali-cn-hangzhou",
+                    "dbName": "default",
+                    "collectionName": "medium_articles",
+                    "partitionName": "",
+                    "objectUrls": [
+                      [
+                        "https://oss.<region>.aliyuncs.com/publicdataset.zillizcloud.com/medium_articles_2020_dpr/medium_articles_2020_dpr.json"
+                      ]
+                    ],
+                    "accessKey": "",
+                    "secretKey": ""
+                  }
+                },
+                "9": {
+                  "summary": "volume (on-demand)",
+                  "x-target-request": "OPTION 2",
+                  "x-include-target": [
+                    "zilliz"
+                  ],
+                  "x-target-lang": "zh-CN",
+                  "value": {
+                    "projectId": "proj-xxxxxxxxxxxxxxx",
+                    "regionId": "ali-cn-hangzhou",
+                    "dbName": "default",
+                    "collectionName": "medium_articles",
+                    "partitionName": "",
+                    "volumeName": "my_volume",
+                    "dataPaths": [
+                      [
+                        "json-folder/1.json"
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "x-added-at": "2.6.x",
+          "x-last-modified": "2.6.x",
+          "x-deprecated-since": null
+        },
+        "responses": {
+          "200": {
+            "description": "The ID of the bulk-import job.",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "批量导入任务的 ID。"
+              },
+              "ja-JP": {
+                "description": "一括インポートジョブの ID です。"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "x-tab-label": "success",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "format": "int32",
+                          "description": "Response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコードです。"
+                            }
+                          },
+                          "example": 0,
+                          "x-added-at": "2.6.x",
+                          "x-last-modified": "2.6.x",
+                          "x-deprecated-since": null
+                        },
+                        "data": {
+                          "type": "object",
+                          "description": "Response payload which carries the IDs of the created bulk-import jobs.",
+                          "properties": {
+                            "jobId": {
+                              "type": "string",
+                              "description": "ID of the created import job.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "创建的导入任务 ID。"
+                                },
+                                "ja-JP": {
+                                  "description": "作成されたインポートジョブの ID。"
+                                }
+                              },
+                              "x-added-at": "2.6.x",
+                              "x-last-modified": "2.6.x",
+                              "x-deprecated-since": null
+                            }
+                          },
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应负载，包含了当前操作创建的批量导入任务的 ID。"
+                            },
+                            "ja-JP": {
+                              "description": "作成された一括インポートジョブの ID を含むレスポンスペイロードです。"
+                            }
+                          },
+                          "x-added-at": "2.6.x",
+                          "x-last-modified": "2.6.x",
+                          "x-deprecated-since": null
+                        }
+                      },
+                      "x-added-at": "2.6.x",
+                      "x-last-modified": "2.6.x",
+                      "x-deprecated-since": null,
+                      "description": "The successful response body returned when an import job is created.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "创建导入任务成功后返回的响应体。"
+                        },
+                        "ja-JP": {
+                          "description": "インポートジョブの作成が成功したときに返されるレスポンスボディ。"
+                        }
+                      }
+                    },
+                    {
+                      "x-tab-label": "failure",
+                      "description": "Returns an error message.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "返回错误消息。"
+                        },
+                        "ja-JP": {
+                          "description": "エラーメッセージを返します。"
+                        }
+                      },
+                      "x-i18n-langs": [
+                        "zh-CN"
+                      ],
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "description": "Response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコードです。"
+                            }
+                          },
+                          "x-added-at": "2.6.x",
+                          "x-last-modified": "2.6.x",
+                          "x-deprecated-since": null
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Error message.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "错误描述。"
+                            },
+                            "ja-JP": {
+                              "description": "エラーメッセージです。"
+                            }
+                          },
+                          "x-added-at": "2.6.x",
+                          "x-last-modified": "2.6.x",
+                          "x-deprecated-since": null
+                        }
+                      },
+                      "x-added-at": "2.6.x",
+                      "x-last-modified": "2.6.x",
+                      "x-deprecated-since": null
+                    }
+                  ],
+                  "x-added-at": "2.6.x",
+                  "x-last-modified": "2.6.x",
+                  "x-deprecated-since": null,
+                  "description": "The response body returned when the import job creation request completes successfully.",
+                  "x-i18n": {
+                    "zh-CN": {
+                      "description": "创建 import job 的请求成功完成时返回的响应体。"
+                    },
+                    "ja-JP": {
+                      "description": "import job の作成リクエストが正常に完了したときに返されるレスポンスボディ。"
+                    }
+                  }
+                },
+                "examples": {
+                  "1": {
+                    "summary": "success",
+                    "x-target-response": "OPTION 1",
+                    "value": {
+                      "code": 0,
+                      "data": {
+                        "jobId": "job-xxxxxxxxxxxxxxxxxxxxx"
+                      }
+                    }
+                  },
+                  "2": {
+                    "summary": "failure",
+                    "x-target-response": "OPTION 1",
+                    "x-include-target": [
+                      "milvus"
+                    ],
+                    "value": {
+                      "code": 1800,
+                      "message": "User hasn't authenticated"
+                    }
+                  },
+                  "3": {
+                    "summary": "failure",
+                    "x-target-response": "OPTION 2",
+                    "x-include-target": [
+                      "zilliz"
+                    ],
+                    "value": {
+                      "code": 21119,
+                      "message": "The apikey is illegal."
+                    }
+                  }
+                }
+              }
+            },
+            "x-added-at": "2.6.x",
+            "x-last-modified": "2.6.x",
+            "x-deprecated-since": null
+          }
+        },
+        "security": [],
+        "x-added-at": "2.6.x",
+        "x-last-modified": "2.6.x",
+        "x-deprecated-since": null
+      }
+    },
+    "/v2/vectordb/jobs/import/list": {
+      "post": {
+        "summary": "List Import Jobs",
+        "deprecated": false,
+        "description": "This operation lists all import jobs of a specific cluster.",
+        "x-i18n": {
+          "zh-CN": {
+            "summary": "查看导入任务列表",
+            "description": "本接口可列出当前集群的所有导入任务。"
+          },
+          "ja-JP": {
+            "summary": "インポートジョブを一覧表示します",
+            "description": "この操作は、特定のクラスターのすべてのインポートジョブを一覧表示します。"
+          }
+        },
+        "tags": [
+          "Import Operations (V2)"
+        ],
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "The authentication token should be an API key with appropriate privileges.",
+            "required": true,
+            "example": "Bearer {{TOKEN}}",
+            "schema": {
+              "type": "string",
+              "x-added-at": "2.6.x",
+              "x-last-modified": "2.6.x",
+              "x-deprecated-since": null
+            },
+            "x-i18n": {
+              "zh-CN": {
+                "description": "认证令牌，应为具备适当权限的 API 密钥。"
+              },
+              "ja-JP": {
+                "description": "認証トークンには、適切な権限を持つ API key を使用する必要があります。"
+              }
+            },
+            "x-added-at": "2.6.x",
+            "x-last-modified": "2.6.x",
+            "x-deprecated-since": null
+          },
+          {
+            "name": "Accept",
+            "in": "header",
+            "description": "Use `application/json`.",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "使用 `application/json`。"
+              },
+              "ja-JP": {
+                "description": "`application/json` を使用します。"
+              }
+            },
+            "required": false,
+            "example": "application/json",
+            "schema": {
+              "type": "string",
+              "x-added-at": "2.6.x",
+              "x-last-modified": "2.6.x",
+              "x-deprecated-since": null
+            },
+            "x-added-at": "2.6.x",
+            "x-last-modified": "2.6.x",
+            "x-deprecated-since": null
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "x-added-at": "2.6.x",
+                "x-last-modified": "2.6.x",
+                "x-deprecated-since": null,
+                "oneOf": [
+                  {
+                    "x-tab-label": "Zilliz Cloud",
+                    "x-include-target": [
+                      "zilliz"
+                    ],
+                    "type": "object",
+                    "properties": {
+                      "clusterId": {
+                        "type": "string",
+                        "description": "ID of a specific cluster on Zilliz Cloud. Specify either `clusterId` or both `projectId` and `regionId`.",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "Zilliz Cloud 上的特定集群的 ID。`clusterId` 与 `projectId` + `regionId` 二选一。"
+                          },
+                          "ja-JP": {
+                            "description": "Zilliz Cloud 上の特定のクラスターの ID。`clusterId` を指定するか、`projectId` と `regionId` の両方を指定してください。"
+                          }
+                        }
+                      },
+                      "projectId": {
+                        "type": "string",
+                        "description": "The ID of the project to which the database and collection belongs.\nSetting this to a non-existing project results in an error. You can get the project ID by calling the [`/v2/projects`](/reference/restful/list-projects-v2) endpoint, or copy the project ID from the [Zilliz Cloud console](/docs/on-zilliz-cloud-console).",
+                        "example": "proj-xxxxxxxxxxxxxxxx",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "Database 和 Collection 所属的项目 ID。设置为不存在的项目将导致错误。您可以通过调用 [`/v2/projects`](/reference/restful/list-projects-v2) 端点获取项目 ID，或从 [Zilliz Cloud 控制台](/docs/on-zilliz-cloud-console) 复制项目 ID。"
+                          },
+                          "ja-JP": {
+                            "description": "データベースおよびコレクションが属する project の ID です。\n存在しない project を指定するとエラーになります。project ID は [`/v2/projects`](/reference/restful/list-projects-v2) エンドポイントを呼び出して取得するか、[Zilliz Cloud console](/docs/on-zilliz-cloud-console) からコピーできます。"
+                          }
+                        },
+                        "x-admonition": [
+                          {
+                            "type": "info",
+                            "title": "Note",
+                            "content": "This applies only to Lake-Search clusters and databases on Zilliz Cloud.",
+                            "x-i18n": {
+                              "zh-CN": {
+                                "title": "说明",
+                                "content": "仅适用于 Zilliz Cloud 上的湖检索型集群和数据库。"
+                              },
+                              "ja-JP": {
+                                "title": "注",
+                                "content": "これは Zilliz Cloud 上の Lake-Search クラスタおよびデータベースにのみ適用されます。"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "regionId": {
+                        "type": "string",
+                        "description": "The ID of the region to which the database and collection belongs.\nSetting this to a non-existing region results in an error. You can get the region ID by calling the [`/v2/regions`](/reference/restful/list-cloud-regions-v2) endpoint, or copy the region ID from the [Zilliz Cloud console](/docs/on-zilliz-cloud-console).",
+                        "example": "aws-us-west-2",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "Database 和 Collection 所属的地域 ID。设置为不存在的地域将导致错误。您可以通过调用 [`/v2/regions`](/reference/restful/list-cloud-regions-v2) 端点获取地域 ID，或从 [Zilliz Cloud 控制台](/docs/on-zilliz-cloud-console) 复制地域 ID。",
+                            "example": "ali-cn-hangzhou"
+                          },
+                          "ja-JP": {
+                            "description": "データベースおよびコレクションが属する region の ID です。\n存在しない region を指定するとエラーになります。region ID は [`/v2/regions`](/reference/restful/list-cloud-regions-v2) エンドポイントを呼び出して取得するか、[Zilliz Cloud console](/docs/on-zilliz-cloud-console) からコピーできます。"
+                          }
+                        },
+                        "x-admonition": [
+                          {
+                            "type": "info",
+                            "title": "Note",
+                            "content": "This applies only to Lake-Search clusters and databases on Zilliz Cloud.",
+                            "x-i18n": {
+                              "zh-CN": {
+                                "title": "说明",
+                                "content": "仅适用于 Zilliz Cloud 上的湖检索型集群和数据库。"
+                              },
+                              "ja-JP": {
+                                "title": "注",
+                                "content": "これは Zilliz Cloud 上の Lake-Search クラスタおよびデータベースにのみ適用されます。"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "pageSize": {
+                        "type": "integer",
+                        "format": "int32",
+                        "description": "Number of records to return at each request.",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "每次返回的记录数。"
+                          },
+                          "ja-JP": {
+                            "description": "リクエストごとに返されるレコード数。"
+                          }
+                        }
+                      },
+                      "currentPage": {
+                        "type": "integer",
+                        "format": "int32",
+                        "description": "Current page number.",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "当前页码。"
+                          },
+                          "ja-JP": {
+                            "description": "現在のページ番号。"
+                          }
+                        }
+                      },
+                      "dbName": {
+                        "type": "string",
+                        "description": "Name of the database to which the import job belongs.",
+                        "x-i18n": {
+                          "ja-JP": {
+                            "description": "このインポートジョブが属するデータベースの名前。"
+                          }
+                        }
+                      }
+                    },
+                    "description": "The request body for listing import jobs; `clusterId` is required when the request targets a cluster.",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "用于列出导入任务的请求体；当请求面向集群时，`clusterId` 为必填项。"
+                      },
+                      "ja-JP": {
+                        "description": "インポートジョブを一覧表示するためのリクエストボディ。クラスターを対象とする場合、`clusterId` は必須です。"
+                      }
+                    }
+                  },
+                  {
+                    "x-tab-label": "Milvus",
+                    "x-include-target": [
+                      "milvus"
+                    ],
+                    "type": "object",
+                    "properties": {
+                      "dbName": {
+                        "type": "string",
+                        "description": "Name of the database to which the import job belongs.",
+                        "x-added-at": "2.6.x",
+                        "x-last-modified": "2.6.x",
+                        "x-deprecated-since": null,
+                        "x-i18n": {
+                          "ja-JP": {
+                            "description": "このインポートジョブが属するデータベースの名前。"
+                          }
+                        }
+                      },
+                      "collectionName": {
+                        "type": "string",
+                        "x-added-at": "2.6.x",
+                        "x-last-modified": "2.6.x",
+                        "x-deprecated-since": null,
+                        "description": "The name of the Collection to which the import job listing request applies.",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "导入任务列表请求所适用的 Collection 名称。"
+                          },
+                          "ja-JP": {
+                            "description": "インポートジョブ一覧リクエストの対象となる Collection の名前。"
+                          }
+                        }
+                      }
+                    },
+                    "x-added-at": "2.6.x",
+                    "x-last-modified": "2.6.x",
+                    "x-deprecated-since": null,
+                    "description": "The request body for listing import jobs; `clusterId` is required when the request targets a cluster.",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "用于列出导入任务的请求体；当请求面向集群时，`clusterId` 为必填项。"
+                      },
+                      "ja-JP": {
+                        "description": "インポートジョブを一覧表示するためのリクエストボディ。クラスターを対象とする場合、`clusterId` は必須です。"
+                      }
+                    }
+                  }
+                ],
+                "description": "The request body for listing import jobs.",
+                "x-i18n": {
+                  "zh-CN": {
+                    "description": "用于列出导入任务的请求体。"
+                  },
+                  "ja-JP": {
+                    "description": "インポートジョブを一覧表示するためのリクエストボディ。"
+                  }
+                }
+              },
+              "example": {
+                "clusterId": "inxx-xxxxxxxxxxxxxxx"
+              }
+            }
+          },
+          "x-added-at": "2.6.x",
+          "x-last-modified": "2.6.x",
+          "x-deprecated-since": null
+        },
+        "responses": {
+          "200": {
+            "description": "Returns a list of import jobs",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "返回导入任务列表。"
+              },
+              "ja-JP": {
+                "description": "インポートジョブの一覧を返します"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "format": "int32",
+                          "description": "Response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          },
+                          "x-added-at": "2.6.x",
+                          "x-last-modified": "2.6.x",
+                          "x-deprecated-since": null
+                        },
+                        "data": {
+                          "type": "object",
+                          "description": "Response payload, which is a list of import jobs in detail.",
+                          "properties": {
+                            "records": {
+                              "type": "array",
+                              "description": "Import task records on the current page.",
+                              "items": {
+                                "type": "object",
+                                "description": "Summary of a single import task.",
+                                "properties": {
+                                  "collectionName": {
+                                    "type": "string",
+                                    "description": "Name of the target collection.",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "目标集合的名称。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "ターゲット Collection の名前。"
+                                      }
+                                    },
+                                    "x-added-at": "2.6.x",
+                                    "x-last-modified": "2.6.x",
+                                    "x-deprecated-since": null
+                                  },
+                                  "jobId": {
+                                    "type": "string",
+                                    "description": "ID of the import job.",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "导入任务的 ID。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "インポートジョブの ID。"
+                                      }
+                                    },
+                                    "x-added-at": "2.6.x",
+                                    "x-last-modified": "2.6.x",
+                                    "x-deprecated-since": null
+                                  },
+                                  "state": {
+                                    "type": "string",
+                                    "description": "State of the import task.",
+                                    "enum": [
+                                      "Pending",
+                                      "Importing",
+                                      "Completed",
+                                      "Failed",
+                                      "Cancel",
+                                      "Scheduler"
+                                    ],
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "导入任务的状态。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "インポートタスクの状態。"
+                                      }
+                                    },
+                                    "x-added-at": "2.6.x",
+                                    "x-last-modified": "2.6.x",
+                                    "x-deprecated-since": null
+                                  }
+                                },
+                                "x-i18n": {
+                                  "zh-CN": {
+                                    "description": "单个导入任务的摘要信息。"
+                                  },
+                                  "ja-JP": {
+                                    "description": "単一のインポートタスクの概要。"
+                                  }
+                                },
+                                "x-added-at": "2.6.x",
+                                "x-last-modified": "2.6.x",
+                                "x-deprecated-since": null
+                              },
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "当前页的导入任务记录列表。"
+                                },
+                                "ja-JP": {
+                                  "description": "現在のページのインポートタスクレコード。"
+                                }
+                              },
+                              "x-added-at": "2.6.x",
+                              "x-last-modified": "2.6.x",
+                              "x-deprecated-since": null
+                            },
+                            "count": {
+                              "type": "integer",
+                              "format": "int32",
+                              "description": "Total number of import tasks.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "导入任务的总数。"
+                                },
+                                "ja-JP": {
+                                  "description": "インポートタスクの総数。"
+                                }
+                              },
+                              "x-added-at": "2.6.x",
+                              "x-last-modified": "2.6.x",
+                              "x-deprecated-since": null
+                            },
+                            "currentPage": {
+                              "type": "integer",
+                              "format": "int32",
+                              "description": "Current page number.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "当前页码。"
+                                },
+                                "ja-JP": {
+                                  "description": "現在のページ番号。"
+                                }
+                              },
+                              "x-added-at": "2.6.x",
+                              "x-last-modified": "2.6.x",
+                              "x-deprecated-since": null
+                            },
+                            "pageSize": {
+                              "type": "integer",
+                              "format": "int32",
+                              "description": "Number of records per page.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "每页记录数。"
+                                },
+                                "ja-JP": {
+                                  "description": "1ページあたりのレコード数。"
+                                }
+                              },
+                              "x-added-at": "2.6.x",
+                              "x-last-modified": "2.6.x",
+                              "x-deprecated-since": null
+                            }
+                          },
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应负载，为导入任务详情列表。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスペイロード。インポートジョブの詳細一覧です。"
+                            }
+                          },
+                          "x-added-at": "2.6.x",
+                          "x-last-modified": "2.6.x",
+                          "x-deprecated-since": null
+                        }
+                      },
+                      "x-tab-label": "success",
+                      "x-added-at": "2.6.x",
+                      "x-last-modified": "2.6.x",
+                      "x-deprecated-since": null,
+                      "description": "The successful response body for the import job listing request.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "导入任务列表请求成功后的响应体。"
+                        },
+                        "ja-JP": {
+                          "description": "インポートジョブ一覧リクエストの成功時のレスポンスボディ。"
+                        }
+                      }
+                    },
+                    {
+                      "description": "Returns an error message.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "返回错误消息。"
+                        },
+                        "ja-JP": {
+                          "description": "エラーメッセージを返します。"
+                        }
+                      },
+                      "x-i18n-langs": [
+                        "zh-CN"
+                      ],
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "description": "Response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          },
+                          "x-added-at": "2.6.x",
+                          "x-last-modified": "2.6.x",
+                          "x-deprecated-since": null
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Error message.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "错误描述。"
+                            },
+                            "ja-JP": {
+                              "description": "エラーメッセージ。"
+                            }
+                          },
+                          "x-added-at": "2.6.x",
+                          "x-last-modified": "2.6.x",
+                          "x-deprecated-since": null
+                        }
+                      },
+                      "x-tab-label": "failure",
+                      "x-added-at": "2.6.x",
+                      "x-last-modified": "2.6.x",
+                      "x-deprecated-since": null
+                    }
+                  ],
+                  "x-added-at": "2.6.x",
+                  "x-last-modified": "2.6.x",
+                  "x-deprecated-since": null,
+                  "description": "The response body returned when import jobs are listed.",
+                  "x-i18n": {
+                    "zh-CN": {
+                      "description": "列出导入任务时返回的响应体。"
+                    },
+                    "ja-JP": {
+                      "description": "インポートジョブを一覧表示したときに返されるレスポンスボディ。"
+                    }
+                  }
+                },
+                "examples": {
+                  "1": {
+                    "summary": "success",
+                    "value": {
+                      "code": 0,
+                      "data": {
+                        "count": 1,
+                        "currentPage": 1,
+                        "pageSize": 10,
+                        "records": [
+                          {
+                            "collectionName": "test_collection",
+                            "jobId": "job-xxxxxxxxxxxxxxxxxxxxx",
+                            "state": "Completed"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "2": {
+                    "summary": "failure",
+                    "x-include-target": [
+                      "milvus"
+                    ],
+                    "value": {
+                      "code": 1800,
+                      "message": "User hasn't authenticated"
+                    }
+                  },
+                  "3": {
+                    "summary": "failure",
+                    "x-include-target": [
+                      "zilliz"
+                    ],
+                    "value": {
+                      "code": 21119,
+                      "message": "The apikey is illegal."
+                    }
+                  }
+                }
+              }
+            },
+            "x-added-at": "2.6.x",
+            "x-last-modified": "2.6.x",
+            "x-deprecated-since": null
+          }
+        },
+        "security": [],
+        "x-added-at": "2.6.x",
+        "x-last-modified": "2.6.x",
+        "x-deprecated-since": null
+      }
+    },
+    "/v2/vectordb/jobs/import/get_progress": {
+      "post": {
+        "summary": "Get Import Job Progress Alias",
+        "deprecated": true,
+        "description": "Alias route of `/v2/vectordb/jobs/import/describe`. Both routes resolve to the same operation.",
+        "x-i18n": {
+          "zh-CN": {
+            "summary": "查看导入任务进度",
+            "description": "`/v2/vectordb/jobs/import/describe` 的别名路由，两条路由解析到同一操作。"
+          },
+          "ja-JP": {
+            "summary": "Import Job の進行状況を取得",
+            "description": "`/v2/vectordb/jobs/import/describe` のエイリアスルートです。両ルートは同じ操作に解決されます。"
+          }
+        },
+        "x-include-target": [
+          "milvus"
+        ],
+        "tags": [
+          "Import Operations (V2)"
+        ],
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "The authentication token should be an API key with appropriate privileges.",
+            "required": true,
+            "example": "Bearer {{TOKEN}}",
+            "schema": {
+              "type": "string",
+              "x-added-at": "2.6.x",
+              "x-last-modified": "2.6.x",
+              "x-deprecated-since": null
+            },
+            "x-i18n": {
+              "zh-CN": {
+                "description": "认证令牌，应为具备适当权限的 API 密钥。"
+              },
+              "ja-JP": {
+                "description": "認証トークンには、適切な権限を持つ API key を使用する必要があります。"
+              }
+            },
+            "x-added-at": "2.6.x",
+            "x-last-modified": "2.6.x",
+            "x-deprecated-since": null
+          },
+          {
+            "name": "Accept",
+            "in": "header",
+            "description": "Use `application/json`.",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "使用 `application/json`。"
+              },
+              "ja-JP": {
+                "description": "`application/json` を使用します。"
+              }
+            },
+            "required": false,
+            "example": "application/json",
+            "schema": {
+              "type": "string",
+              "x-added-at": "2.6.x",
+              "x-last-modified": "2.6.x",
+              "x-deprecated-since": null
+            },
+            "x-added-at": "2.6.x",
+            "x-last-modified": "2.6.x",
+            "x-deprecated-since": null
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "x-added-at": "2.6.x",
+                "x-last-modified": "2.6.x",
+                "x-deprecated-since": null,
+                "properties": {
+                  "jobId": {
+                    "type": "string",
+                    "description": "The ID of the bulk-import job of your interest. \nThe [Create Import Jobs](/reference/restful/create-import-jobs-v2) operation usually returns a job ID. You can also call [List Import Jobs](/reference/restful/list-import-jobs-v2) to get the IDs of all bulk-import jobs related to the specific cluster.",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "需要查询的导入任务 ID。\n[创建导入任务](/reference/restful/create-import-jobs-v2)操作通常会返回一个任务 ID。您也可以调用[列出导入任务](/reference/restful/list-import-jobs-v2)获取特定集群相关的所有导入任务的 ID。"
+                      },
+                      "ja-JP": {
+                        "description": "対象の一括インポートジョブの ID。\n[Create Import Jobs](/reference/restful/create-import-jobs-v2) 操作は通常、ジョブ ID を返します。[List Import Jobs](/reference/restful/list-import-jobs-v2) を呼び出して、特定のクラスターに関連するすべての一括インポートジョブの ID を取得することもできます。"
+                      }
+                    },
+                    "x-added-at": "2.6.x",
+                    "x-last-modified": "2.6.x",
+                    "x-deprecated-since": null
+                  }
+                },
+                "required": [
+                  "jobId"
+                ],
+                "description": "The request body for retrieving the progress of an import job; `jobId` is required.",
+                "x-i18n": {
+                  "zh-CN": {
+                    "description": "用于获取导入任务进度的请求体；`jobId` 为必填项。"
+                  },
+                  "ja-JP": {
+                    "description": "インポートジョブの進捗を取得するためのリクエストボディ。`jobId` は必須です。"
+                  }
+                }
+              },
+              "examples": {
+                "1": {
+                  "summary": "Get import job progress by job ID",
+                  "value": {
+                    "jobId": "job-xxxxxxxxxxxxxxxxxxxxx"
+                  }
+                }
+              }
+            }
+          },
+          "x-added-at": "2.6.x",
+          "x-last-modified": "2.6.x",
+          "x-deprecated-since": null
+        },
+        "responses": {
+          "200": {
+            "description": "Returns the progress of the specified import job.",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "返回指定导入任务的进度信息。"
+              },
+              "ja-JP": {
+                "description": "指定した import job の進行状況を返します。"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "x-tab-label": "success",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "format": "int32",
+                          "description": "Response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          },
+                          "x-added-at": "2.6.x",
+                          "x-last-modified": "2.6.x",
+                          "x-deprecated-since": null
+                        },
+                        "data": {
+                          "type": "object",
+                          "description": "Response payload which contains the progress of the specified bulk-import job in detail.",
+                          "properties": {
+                            "jobId": {
+                              "type": "string",
+                              "description": "The ID of this bulk-import job.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "批量导入任务 ID。"
+                                },
+                                "ja-JP": {
+                                  "description": "この一括インポートジョブの ID。"
+                                }
+                              },
+                              "x-added-at": "2.6.x",
+                              "x-last-modified": "2.6.x",
+                              "x-deprecated-since": null
+                            },
+                            "collectionName": {
+                              "type": "string",
+                              "description": "The name of the target collection of this bulk-import job.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "当前导入任务的目标 Collection 名称。"
+                                },
+                                "ja-JP": {
+                                  "description": "この一括インポートジョブの対象コレクションの名前。"
+                                }
+                              },
+                              "x-added-at": "2.6.x",
+                              "x-last-modified": "2.6.x",
+                              "x-deprecated-since": null
+                            },
+                            "fileName": {
+                              "type": "string",
+                              "description": "Name of the imported file.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "导入文件的名称。"
+                                },
+                                "ja-JP": {
+                                  "description": "インポートされたファイルの名前。"
+                                }
+                              },
+                              "x-added-at": "2.6.x",
+                              "x-last-modified": "2.6.x",
+                              "x-deprecated-since": null
+                            },
+                            "fileSize": {
+                              "type": "integer",
+                              "format": "int64",
+                              "description": "The uploaded file size in bytes.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "已上传文件大小（字节）。"
+                                },
+                                "ja-JP": {
+                                  "description": "アップロードされたファイルのサイズ（バイト単位）。"
+                                }
+                              },
+                              "x-added-at": "2.6.x",
+                              "x-last-modified": "2.6.x",
+                              "x-deprecated-since": null
+                            },
+                            "state": {
+                              "type": "string",
+                              "description": "The state of this bulk-import job.",
+                              "enum": [
+                                "Pending",
+                                "Importing",
+                                "Completed",
+                                "Failed",
+                                "Cancel",
+                                "Scheduler"
+                              ],
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "当前导入任务的状态。"
+                                },
+                                "ja-JP": {
+                                  "description": "この一括インポートジョブの状態。"
+                                }
+                              },
+                              "x-added-at": "2.6.x",
+                              "x-last-modified": "2.6.x",
+                              "x-deprecated-since": null
+                            },
+                            "progress": {
+                              "type": "integer",
+                              "format": "int32",
+                              "description": "The progress in percentage of the current bulk-import job.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "当前导入任务的进度百分比。"
+                                },
+                                "ja-JP": {
+                                  "description": "現在の一括インポートジョブの進行率（パーセンテージ）。"
+                                }
+                              },
+                              "x-added-at": "2.6.x",
+                              "x-last-modified": "2.6.x",
+                              "x-deprecated-since": null
+                            },
+                            "completeTime": {
+                              "type": "string",
+                              "description": "The timestamp indicating when the bulk-import job is complete.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "当前导入任务完成时间。"
+                                },
+                                "ja-JP": {
+                                  "description": "一括インポートジョブが完了した時刻を示すタイムスタンプ。"
+                                }
+                              },
+                              "x-added-at": "2.6.x",
+                              "x-last-modified": "2.6.x",
+                              "x-deprecated-since": null
+                            },
+                            "reason": {
+                              "type": "string",
+                              "description": "The reason for the failure to bulk import data. The field value stays empty if this job succeeds.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "当前导入任务失败的原因。任务成功时为空字符串。"
+                                },
+                                "ja-JP": {
+                                  "description": "データの一括インポートに失敗した理由です。このジョブが成功した場合、フィールド値は空のままです。"
+                                }
+                              },
+                              "x-added-at": "2.6.x",
+                              "x-last-modified": "2.6.x",
+                              "x-deprecated-since": null
+                            },
+                            "totalRows": {
+                              "type": "integer",
+                              "format": "int64",
+                              "description": "The number of rows in the specified collection.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "当前导入任务完成后，目标 Collection 中的总行数。"
+                                },
+                                "ja-JP": {
+                                  "description": "指定されたコレクション内の行数。"
+                                }
+                              },
+                              "x-added-at": "2.6.x",
+                              "x-last-modified": "2.6.x",
+                              "x-deprecated-since": null
+                            },
+                            "details": {
+                              "type": "array",
+                              "description": "Statistics on data import oriented to data files.",
+                              "items": {
+                                "type": "object",
+                                "description": "Statistics on data import from a file.",
+                                "properties": {
+                                  "fileName": {
+                                    "type": "string",
+                                    "description": "The name of a data file.",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "数据文件名称。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "データファイルの名前。"
+                                      }
+                                    },
+                                    "x-added-at": "2.6.x",
+                                    "x-last-modified": "2.6.x",
+                                    "x-deprecated-since": null
+                                  },
+                                  "fileSize": {
+                                    "type": "integer",
+                                    "format": "int64",
+                                    "description": "The size of the data file.",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "数据文件大小。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "データファイルのサイズ。"
+                                      }
+                                    },
+                                    "x-added-at": "2.6.x",
+                                    "x-last-modified": "2.6.x",
+                                    "x-deprecated-since": null
+                                  },
+                                  "state": {
+                                    "type": "string",
+                                    "description": "The processing state of the data file.",
+                                    "enum": [
+                                      "Pending",
+                                      "Importing",
+                                      "Completed",
+                                      "Failed",
+                                      "Cancel",
+                                      "Scheduler"
+                                    ],
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "数据文件处理状态。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "データファイルの処理状態。"
+                                      }
+                                    },
+                                    "x-added-at": "2.6.x",
+                                    "x-last-modified": "2.6.x",
+                                    "x-deprecated-since": null
+                                  },
+                                  "progress": {
+                                    "type": "integer",
+                                    "format": "int32",
+                                    "description": "The progress in percentage.",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "进度百分比。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "進行率（パーセンテージ）。"
+                                      }
+                                    },
+                                    "x-added-at": "2.6.x",
+                                    "x-last-modified": "2.6.x",
+                                    "x-deprecated-since": null
+                                  },
+                                  "completeTime": {
+                                    "type": "string",
+                                    "description": "The timestamp at which the file is processed.",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "当前数据文件完成处理时间。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "ファイルが処理された時刻のタイムスタンプ。"
+                                      }
+                                    },
+                                    "x-added-at": "2.6.x",
+                                    "x-last-modified": "2.6.x",
+                                    "x-deprecated-since": null
+                                  },
+                                  "reason": {
+                                    "type": "string",
+                                    "description": "The reason for the failure to bulk import data. This field stays empty if this job succeeds.",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "导入失败原因。如果导入成功，该字段为空。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "データの一括インポートに失敗した理由です。このジョブが成功した場合、このフィールドは空のままです。"
+                                      }
+                                    },
+                                    "x-added-at": "2.6.x",
+                                    "x-last-modified": "2.6.x",
+                                    "x-deprecated-since": null
+                                  },
+                                  "totalRows": {
+                                    "type": "integer",
+                                    "format": "int64",
+                                    "description": "The number of rows in the specified collection upon the import from this file is complete.",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "从当前文件导入数据完成后，目标 Collection 中的总行数。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "このファイルからのインポートが完了した時点での、指定されたコレクション内の行数。"
+                                      }
+                                    },
+                                    "x-added-at": "2.6.x",
+                                    "x-last-modified": "2.6.x",
+                                    "x-deprecated-since": null
+                                  }
+                                },
+                                "x-i18n": {
+                                  "zh-CN": {
+                                    "description": "从某个数据文件中导入数据的统计信息。"
+                                  },
+                                  "ja-JP": {
+                                    "description": "ファイルからのデータインポートに関する統計情報。"
+                                  }
+                                },
+                                "x-added-at": "2.6.x",
+                                "x-last-modified": "2.6.x",
+                                "x-deprecated-since": null
+                              },
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "按数据文件维度分别收集的数据导入统计信息。"
+                                },
+                                "ja-JP": {
+                                  "description": "データファイル単位のデータインポートに関する統計情報。"
+                                }
+                              },
+                              "x-added-at": "2.6.x",
+                              "x-last-modified": "2.6.x",
+                              "x-deprecated-since": null
+                            }
+                          },
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应负载，为包含指定导入任务进度信息在内的详细信息。"
+                            },
+                            "ja-JP": {
+                              "description": "指定された一括インポートジョブの進行状況を詳細に含むレスポンスペイロード。"
+                            }
+                          },
+                          "x-added-at": "2.6.x",
+                          "x-last-modified": "2.6.x",
+                          "x-deprecated-since": null
+                        }
+                      },
+                      "x-added-at": "2.6.x",
+                      "x-last-modified": "2.6.x",
+                      "x-deprecated-since": null,
+                      "description": "Response object containing the progress of the import job.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "包含导入任务进度的响应对象。"
+                        },
+                        "ja-JP": {
+                          "description": "インポートジョブの進捗を含むレスポンスオブジェクト。"
+                        }
+                      }
+                    },
+                    {
+                      "x-tab-label": "failure",
+                      "description": "Returns an error message.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "返回错误消息。"
+                        },
+                        "ja-JP": {
+                          "description": "エラーメッセージを返します。"
+                        }
+                      },
+                      "x-i18n-langs": [
+                        "zh-CN"
+                      ],
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "description": "Response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          },
+                          "x-added-at": "2.6.x",
+                          "x-last-modified": "2.6.x",
+                          "x-deprecated-since": null
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Error message.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "错误描述。"
+                            },
+                            "ja-JP": {
+                              "description": "エラーメッセージ。"
+                            }
+                          },
+                          "x-added-at": "2.6.x",
+                          "x-last-modified": "2.6.x",
+                          "x-deprecated-since": null
+                        }
+                      },
+                      "x-added-at": "2.6.x",
+                      "x-last-modified": "2.6.x",
+                      "x-deprecated-since": null
+                    }
+                  ],
+                  "x-added-at": "2.6.x",
+                  "x-last-modified": "2.6.x",
+                  "x-deprecated-since": null,
+                  "description": "Response body returned when retrieving the progress of an import job.",
+                  "x-i18n": {
+                    "zh-CN": {
+                      "description": "获取导入任务进度时返回的响应体。"
+                    },
+                    "ja-JP": {
+                      "description": "インポートジョブの進捗を取得する際に返されるレスポンスボディ。"
+                    }
+                  }
+                },
+                "examples": {
+                  "1": {
+                    "summary": "success",
+                    "x-target-response": "OPTION 1",
+                    "value": {
+                      "code": 0,
+                      "data": {
+                        "jobId": "448761313698322011",
+                        "collectionName": "medium_articles",
+                        "fileName": "medium_articles_2020_dpr.json",
+                        "fileSize": 3279917,
+                        "state": "Completed",
+                        "progress": 100,
+                        "completeTime": "2024-04-01T06:17:55Z",
+                        "reason": "",
+                        "totalRows": 100000,
+                        "details": [
+                          {
+                            "fileName": "medium_articles_2020_dpr.json",
+                            "fileSize": 3279917,
+                            "state": "Completed",
+                            "progress": 100,
+                            "completeTime": "2024-04-01T06:17:53Z",
+                            "reason": ""
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "2": {
+                    "summary": "failure",
+                    "x-target-response": "OPTION 2",
+                    "x-include-target": [
+                      "milvus"
+                    ],
+                    "value": {
+                      "code": 1800,
+                      "message": "User hasn't authenticated"
+                    }
+                  }
+                }
+              }
+            },
+            "x-added-at": "2.6.x",
+            "x-last-modified": "2.6.x",
+            "x-deprecated-since": null
+          }
+        },
+        "security": [],
+        "x-added-at": "2.6.x",
+        "x-last-modified": "2.6.x",
+        "x-deprecated-since": "2.6.x"
+      }
+    },
+    "/v2/vectordb/jobs/import/describe": {
+      "post": {
+        "summary": "Get Import Job Progress",
+        "deprecated": false,
+        "description": "This operation gets the progress of the specified bulk-import job.",
+        "x-i18n": {
+          "zh-CN": {
+            "summary": "获取导入任务进度",
+            "description": "本接口可获取指定导入任务的进度信息。"
+          },
+          "ja-JP": {
+            "summary": "Import Job の進行状況を取得",
+            "description": "この操作は、指定された一括インポートジョブの進行状況を取得します。"
+          }
+        },
+        "tags": [
+          "Import Operations (V2)"
+        ],
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "The authentication token should be an API key with appropriate privileges.",
+            "required": true,
+            "example": "Bearer {{TOKEN}}",
+            "schema": {
+              "type": "string",
+              "x-added-at": "2.6.x",
+              "x-last-modified": "2.6.x",
+              "x-deprecated-since": null
+            },
+            "x-i18n": {
+              "zh-CN": {
+                "description": "认证令牌，应为具备适当权限的 API 密钥。"
+              },
+              "ja-JP": {
+                "description": "認証トークンは、適切な権限を持つ API key である必要があります。"
+              }
+            },
+            "x-added-at": "2.6.x",
+            "x-last-modified": "2.6.x",
+            "x-deprecated-since": null
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "x-added-at": "2.6.x",
+                "x-last-modified": "2.6.x",
+                "x-deprecated-since": null,
+                "oneOf": [
+                  {
+                    "x-tab-label": "Serving Cluster",
+                    "x-include-target": [
+                      "zilliz"
+                    ],
+                    "type": "object",
+                    "properties": {
+                      "jobId": {
+                        "type": "string",
+                        "description": "The ID of the import job in concern",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "指定导入任务 ID。"
+                          },
+                          "ja-JP": {
+                            "description": "対象の import job の ID"
+                          }
+                        }
+                      },
+                      "clusterId": {
+                        "type": "string",
+                        "description": "The ID of a cluster to which this operation applies.",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "指定集群 ID。"
+                          },
+                          "ja-JP": {
+                            "description": "この操作が適用される cluster の ID。"
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "jobId"
+                    ],
+                    "description": "The request requires `jobId`; it may be combined with `clusterId`, combined with both `projectId` and `regionId`, or supplied alone.",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "请求需提供 `jobId`；它可以与 `clusterId` 组合，与 `projectId` 和 `regionId` 同时组合，或单独提供。"
+                      },
+                      "ja-JP": {
+                        "description": "リクエストには `jobId` が必要です。`clusterId` と組み合わせるか、`projectId` と `regionId` の両方と組み合わせるか、単独で指定できます。"
+                      }
+                    }
+                  },
+                  {
+                    "x-tab-label": "Lake-Search",
+                    "x-include-target": [
+                      "zilliz"
+                    ],
+                    "type": "object",
+                    "properties": {
+                      "jobId": {
+                        "type": "string",
+                        "description": "The ID of the import job in concern",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "指定导入任务 ID。"
+                          },
+                          "ja-JP": {
+                            "description": "対象の import job の ID"
+                          }
+                        }
+                      },
+                      "projectId": {
+                        "type": "string",
+                        "description": "The ID of a project to which this operation applies.",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "指定项目 ID。"
+                          },
+                          "ja-JP": {
+                            "description": "この操作が適用される project の ID。"
+                          }
+                        }
+                      },
+                      "regionId": {
+                        "type": "string",
+                        "description": "The ID of a region to which this operation applies.",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "指定地域 ID。"
+                          },
+                          "ja-JP": {
+                            "description": "この操作が適用される region の ID。"
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "jobId"
+                    ],
+                    "description": "The request requires `jobId`; it may be combined with `clusterId`, combined with both `projectId` and `regionId`, or supplied alone.",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "请求需提供 `jobId`；它可以与 `clusterId` 组合，与 `projectId` 和 `regionId` 同时组合，或单独提供。"
+                      },
+                      "ja-JP": {
+                        "description": "リクエストには `jobId` が必要です。`clusterId` と組み合わせるか、`projectId` と `regionId` の両方と組み合わせるか、単独で指定できます。"
+                      }
+                    }
+                  },
+                  {
+                    "x-tab-label": "Job ID",
+                    "x-include-target": [
+                      "milvus"
+                    ],
+                    "type": "object",
+                    "properties": {
+                      "jobId": {
+                        "type": "string",
+                        "description": "The ID of the bulk-import job of your interest. \nThe [Create Import Jobs](/reference/restful/create-import-jobs-v2) operation usually returns a job ID. You can also call [List Import Jobs](/reference/restful/list-import-jobs-v2) to get the IDs of all bulk-import jobs related to the specific cluster.",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "需要查询的导入任务 ID。\n[创建导入任务](/reference/restful/create-import-jobs-v2)操作通常会返回一个任务 ID。您也可以调用[列出导入任务](/reference/restful/list-import-jobs-v2)获取特定集群相关的所有导入任务的 ID。"
+                          },
+                          "ja-JP": {
+                            "description": "対象の一括インポートジョブの ID。\n[Create Import Jobs](/reference/restful/create-import-jobs-v2) 操作は通常、ジョブ ID を返します。[List Import Jobs](/reference/restful/list-import-jobs-v2) を呼び出して、特定のクラスターに関連するすべての一括インポートジョブの ID を取得することもできます。"
+                          }
+                        },
+                        "x-added-at": "2.6.x",
+                        "x-last-modified": "2.6.x",
+                        "x-deprecated-since": null
+                      }
+                    },
+                    "required": [
+                      "jobId"
+                    ],
+                    "x-added-at": "2.6.x",
+                    "x-last-modified": "2.6.x",
+                    "x-deprecated-since": null,
+                    "description": "The request requires `jobId`; it may be combined with `clusterId`, combined with both `projectId` and `regionId`, or supplied alone.",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "请求需提供 `jobId`；它可以与 `clusterId` 组合，与 `projectId` 和 `regionId` 同时组合，或单独提供。"
+                      },
+                      "ja-JP": {
+                        "description": "リクエストには `jobId` が必要です。`clusterId` と組み合わせるか、`projectId` と `regionId` の両方と組み合わせるか、単独で指定できます。"
+                      }
+                    }
+                  }
+                ],
+                "description": "Request payload for describing an import job.",
+                "x-i18n": {
+                  "zh-CN": {
+                    "description": "用于描述导入任务的请求负载。"
+                  },
+                  "ja-JP": {
+                    "description": "インポートジョブを記述するためのリクエストペイロード。"
+                  }
+                }
+              },
+              "examples": {
+                "1": {
+                  "summary": "by job ID (open-source Milvus)",
+                  "x-include-target": [
+                    "milvus"
+                  ],
+                  "value": {
+                    "jobId": "job-xxxxxxxxxxxxxxxx"
+                  }
+                },
+                "2": {
+                  "summary": "vector database",
+                  "x-include-target": [
+                    "zilliz"
+                  ],
+                  "value": {
+                    "jobId": "job-xxxxxxxxxxxxxxxxxxxxx",
+                    "clusterId": "inxx-xxxxxxxxxxxxxxx"
+                  }
+                },
+                "3": {
+                  "summary": "Lake-Search",
+                  "x-include-target": [
+                    "zilliz"
+                  ],
+                  "value": {
+                    "jobId": "job-xxxxxxxxxxxxxxxxxxxxx",
+                    "projectId": "proj-xxxxxxxxxxxxxxx",
+                    "regionId": "aws-us-west-2"
+                  }
+                },
+                "4": {
+                  "summary": "Lake-Search",
+                  "x-include-target": [
+                    "zilliz"
+                  ],
+                  "value": {
+                    "jobId": "job-xxxxxxxxxxxxxxxxxxxxx",
+                    "projectId": "proj-xxxxxxxxxxxxxxx",
+                    "regionId": "ali-cn-hangzhou"
+                  }
+                }
+              }
+            }
+          },
+          "x-added-at": "2.6.x",
+          "x-last-modified": "2.6.x",
+          "x-deprecated-since": null
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "x-tab-label": "success",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "format": "int32",
+                          "description": "Response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          },
+                          "example": 0,
+                          "x-added-at": "2.6.x",
+                          "x-last-modified": "2.6.x",
+                          "x-deprecated-since": null
+                        },
+                        "data": {
+                          "type": "object",
+                          "description": "Response payload which contains the progress of the specified bulk-import job in detail.",
+                          "properties": {
+                            "jobId": {
+                              "type": "string",
+                              "description": "The ID of this bulk-import job.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "批量导入任务 ID。"
+                                },
+                                "ja-JP": {
+                                  "description": "この一括インポートジョブの ID。"
+                                }
+                              },
+                              "x-added-at": "2.6.x",
+                              "x-last-modified": "2.6.x",
+                              "x-deprecated-since": null
+                            },
+                            "collectionName": {
+                              "type": "string",
+                              "description": "The name of the target collection of this bulk-import job.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "当前导入任务的目标 Collection 名称。"
+                                },
+                                "ja-JP": {
+                                  "description": "この一括インポートジョブの対象コレクションの名前。"
+                                }
+                              },
+                              "x-added-at": "2.6.x",
+                              "x-last-modified": "2.6.x",
+                              "x-deprecated-since": null
+                            },
+                            "fileName": {
+                              "type": "string",
+                              "description": "Name of the imported file.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "导入文件的名称。"
+                                },
+                                "ja-JP": {
+                                  "description": "インポートされたファイルの名前。"
+                                }
+                              },
+                              "x-added-at": "2.6.x",
+                              "x-last-modified": "2.6.x",
+                              "x-deprecated-since": null
+                            },
+                            "fileSize": {
+                              "type": "integer",
+                              "format": "int64",
+                              "description": "The uploaded file size in bytes.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "已上传文件大小（字节）。"
+                                },
+                                "ja-JP": {
+                                  "description": "アップロードされたファイルのサイズ（バイト単位）。"
+                                }
+                              },
+                              "x-added-at": "2.6.x",
+                              "x-last-modified": "2.6.x",
+                              "x-deprecated-since": null
+                            },
+                            "state": {
+                              "type": "string",
+                              "description": "The state of this bulk-import job.",
+                              "enum": [
+                                "Pending",
+                                "Importing",
+                                "Completed",
+                                "Failed",
+                                "Cancel",
+                                "Scheduler"
+                              ],
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "当前导入任务的状态。"
+                                },
+                                "ja-JP": {
+                                  "description": "この一括インポートジョブの状態。"
+                                }
+                              },
+                              "x-added-at": "2.6.x",
+                              "x-last-modified": "2.6.x",
+                              "x-deprecated-since": null
+                            },
+                            "progress": {
+                              "type": "integer",
+                              "format": "int32",
+                              "description": "The progress in percentage of the current bulk-import job.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "当前导入任务的进度百分比。"
+                                },
+                                "ja-JP": {
+                                  "description": "現在の一括インポートジョブの進行率（パーセンテージ）。"
+                                }
+                              },
+                              "x-added-at": "2.6.x",
+                              "x-last-modified": "2.6.x",
+                              "x-deprecated-since": null
+                            },
+                            "completeTime": {
+                              "type": "string",
+                              "description": "The timestamp indicating when the bulk-import job is complete.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "当前导入任务完成时间。"
+                                },
+                                "ja-JP": {
+                                  "description": "一括インポートジョブが完了した時刻を示すタイムスタンプ。"
+                                }
+                              },
+                              "x-added-at": "2.6.x",
+                              "x-last-modified": "2.6.x",
+                              "x-deprecated-since": null
+                            },
+                            "reason": {
+                              "type": "string",
+                              "description": "The reason for the failure to bulk import data. The field value stays empty if this job succeeds.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "当前导入任务失败的原因。任务成功时为空字符串。"
+                                },
+                                "ja-JP": {
+                                  "description": "データの一括インポートに失敗した理由です。このジョブが成功した場合、フィールド値は空のままです。"
+                                }
+                              },
+                              "x-added-at": "2.6.x",
+                              "x-last-modified": "2.6.x",
+                              "x-deprecated-since": null
+                            },
+                            "totalRows": {
+                              "type": "integer",
+                              "format": "int64",
+                              "description": "The number of rows in the specified collection.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "当前导入任务完成后，目标 Collection 中的总行数。"
+                                },
+                                "ja-JP": {
+                                  "description": "指定されたコレクション内の行数。"
+                                }
+                              },
+                              "x-added-at": "2.6.x",
+                              "x-last-modified": "2.6.x",
+                              "x-deprecated-since": null
+                            },
+                            "details": {
+                              "type": "array",
+                              "description": "Statistics on data import oriented to data files.",
+                              "items": {
+                                "type": "object",
+                                "description": "Statistics on data import from a file.",
+                                "properties": {
+                                  "fileName": {
+                                    "type": "string",
+                                    "description": "The name of a data file.",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "数据文件名称。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "データファイルの名前。"
+                                      }
+                                    },
+                                    "x-added-at": "2.6.x",
+                                    "x-last-modified": "2.6.x",
+                                    "x-deprecated-since": null
+                                  },
+                                  "fileSize": {
+                                    "type": "integer",
+                                    "format": "int64",
+                                    "description": "The size of the data file.",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "数据文件大小。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "データファイルのサイズ。"
+                                      }
+                                    },
+                                    "x-added-at": "2.6.x",
+                                    "x-last-modified": "2.6.x",
+                                    "x-deprecated-since": null
+                                  },
+                                  "state": {
+                                    "type": "string",
+                                    "description": "The processing state of the data file.",
+                                    "enum": [
+                                      "Pending",
+                                      "Importing",
+                                      "Completed",
+                                      "Failed",
+                                      "Cancel",
+                                      "Scheduler"
+                                    ],
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "数据文件处理状态。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "データファイルの処理状態。"
+                                      }
+                                    },
+                                    "x-added-at": "2.6.x",
+                                    "x-last-modified": "2.6.x",
+                                    "x-deprecated-since": null
+                                  },
+                                  "progress": {
+                                    "type": "integer",
+                                    "format": "int32",
+                                    "description": "The progress in percentage.",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "进度百分比。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "進行率（パーセンテージ）。"
+                                      }
+                                    },
+                                    "x-added-at": "2.6.x",
+                                    "x-last-modified": "2.6.x",
+                                    "x-deprecated-since": null
+                                  },
+                                  "completeTime": {
+                                    "type": "string",
+                                    "description": "The timestamp at which the file is processed.",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "当前数据文件完成处理时间。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "ファイルが処理された時刻のタイムスタンプ。"
+                                      }
+                                    },
+                                    "x-added-at": "2.6.x",
+                                    "x-last-modified": "2.6.x",
+                                    "x-deprecated-since": null
+                                  },
+                                  "reason": {
+                                    "type": "string",
+                                    "description": "The reason for the failure to bulk import data. This field stays empty if this job succeeds.",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "导入失败原因。如果导入成功，该字段为空。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "データの一括インポートに失敗した理由です。このジョブが成功した場合、このフィールドは空のままです。"
+                                      }
+                                    },
+                                    "x-added-at": "2.6.x",
+                                    "x-last-modified": "2.6.x",
+                                    "x-deprecated-since": null
+                                  },
+                                  "totalRows": {
+                                    "type": "integer",
+                                    "format": "int64",
+                                    "description": "The number of rows in the specified collection upon the import from this file is complete.",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "从当前文件导入数据完成后，目标 Collection 中的总行数。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "このファイルからのインポートが完了した時点での、指定されたコレクション内の行数。"
+                                      }
+                                    },
+                                    "x-added-at": "2.6.x",
+                                    "x-last-modified": "2.6.x",
+                                    "x-deprecated-since": null
+                                  }
+                                },
+                                "x-i18n": {
+                                  "zh-CN": {
+                                    "description": "从某个数据文件中导入数据的统计信息。"
+                                  },
+                                  "ja-JP": {
+                                    "description": "ファイルからのデータインポートに関する統計情報。"
+                                  }
+                                },
+                                "x-added-at": "2.6.x",
+                                "x-last-modified": "2.6.x",
+                                "x-deprecated-since": null
+                              },
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "按数据文件维度分别收集的数据导入统计信息。"
+                                },
+                                "ja-JP": {
+                                  "description": "データファイル単位のデータインポートに関する統計情報。"
+                                }
+                              },
+                              "x-added-at": "2.6.x",
+                              "x-last-modified": "2.6.x",
+                              "x-deprecated-since": null
+                            }
+                          },
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应负载，为包含指定导入任务进度信息在内的详细信息。"
+                            },
+                            "ja-JP": {
+                              "description": "指定された一括インポートジョブの進行状況を詳細に含むレスポンスペイロード。"
+                            }
+                          },
+                          "x-added-at": "2.6.x",
+                          "x-last-modified": "2.6.x",
+                          "x-deprecated-since": null
+                        }
+                      },
+                      "x-added-at": "2.6.x",
+                      "x-last-modified": "2.6.x",
+                      "x-deprecated-since": null,
+                      "description": "Response object containing the description of the import job.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "包含导入任务描述的响应对象。"
+                        },
+                        "ja-JP": {
+                          "description": "インポートジョブの説明を含むレスポンスオブジェクト。"
+                        }
+                      }
+                    },
+                    {
+                      "x-tab-label": "failure",
+                      "description": "Returns an error message.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "返回错误消息。"
+                        },
+                        "ja-JP": {
+                          "description": "エラーメッセージを返します。"
+                        }
+                      },
+                      "x-i18n-langs": [
+                        "zh-CN"
+                      ],
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "description": "Response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          },
+                          "x-added-at": "2.6.x",
+                          "x-last-modified": "2.6.x",
+                          "x-deprecated-since": null
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Error message.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "错误描述。"
+                            },
+                            "ja-JP": {
+                              "description": "エラーメッセージ。"
+                            }
+                          },
+                          "x-added-at": "2.6.x",
+                          "x-last-modified": "2.6.x",
+                          "x-deprecated-since": null
+                        }
+                      },
+                      "x-added-at": "2.6.x",
+                      "x-last-modified": "2.6.x",
+                      "x-deprecated-since": null
+                    }
+                  ],
+                  "x-added-at": "2.6.x",
+                  "x-last-modified": "2.6.x",
+                  "x-deprecated-since": null,
+                  "description": "Response body describing the import job.",
+                  "x-i18n": {
+                    "zh-CN": {
+                      "description": "描述导入任务的响应体。"
+                    },
+                    "ja-JP": {
+                      "description": "インポートジョブを記述するレスポンスボディ。"
+                    }
+                  }
+                },
+                "examples": {
+                  "1": {
+                    "summary": "success",
+                    "x-target-response": "OPTION 1",
+                    "value": {
+                      "code": 0,
+                      "data": {
+                        "jobId": "448761313698322011",
+                        "collectionName": "medium_articles",
+                        "fileName": "medium_articles_2020_dpr.json",
+                        "fileSize": 3279917,
+                        "state": "Completed",
+                        "progress": 100,
+                        "completeTime": "2024-04-01T06:17:55Z",
+                        "reason": "",
+                        "totalRows": 100000,
+                        "details": [
+                          {
+                            "fileName": "medium_articles_2020_dpr.json",
+                            "fileSize": 3279917,
+                            "state": "Completed",
+                            "progress": 100,
+                            "completeTime": "2024-04-01T06:17:53Z",
+                            "reason": ""
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "2": {
+                    "summary": "failure",
+                    "x-target-response": "OPTION 2",
+                    "value": {
+                      "code": 21119,
+                      "message": "The apikey is illegal."
+                    }
+                  }
+                }
+              }
+            },
+            "x-added-at": "2.6.x",
+            "x-last-modified": "2.6.x",
+            "x-deprecated-since": null,
+            "x-i18n": {
+              "ja-JP": {
+                "description": "成功"
+              }
+            }
+          }
+        },
+        "security": [],
+        "x-added-at": "2.6.x",
+        "x-last-modified": "2.6.x",
+        "x-deprecated-since": null,
+        "operationId": "describeImportJob"
+      }
+    },
+    "/v2/vectordb/jobs/import/abort": {
+      "post": {
+        "operationId": "abortImportJob",
+        "summary": "Abort Import Job",
+        "deprecated": false,
+        "description": "Aborts the specified import job.",
+        "x-i18n": {
+          "zh-CN": {
+            "summary": "中止导入任务",
+            "description": "中止指定导入任务。"
+          },
+          "ja-JP": {
+            "summary": "インポートジョブを中止",
+            "description": "指定されたインポートジョブを中止します。"
+          }
+        },
+        "tags": [
+          "Import Operations (V2)"
+        ],
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "The authentication token should be an API key with appropriate privileges.",
+            "required": true,
+            "example": "Bearer {{TOKEN}}",
+            "schema": {
+              "type": "string",
+              "x-added-at": "3.0.x",
+              "x-last-modified": "3.0.x",
+              "x-deprecated-since": null
+            },
+            "x-i18n": {
+              "zh-CN": {
+                "description": "认证令牌，应为具备适当权限的 API 密钥。"
+              },
+              "ja-JP": {
+                "description": "認証トークンは、適切な権限を持つ API key である必要があります。"
+              }
+            },
+            "x-added-at": "3.0.x",
+            "x-last-modified": "3.0.x",
+            "x-deprecated-since": null
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "jobId": {
+                    "type": "string",
+                    "description": "The ID of the import job to abort.",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "要中止的导入任务 ID。"
+                      },
+                      "ja-JP": {
+                        "description": "中止するインポートジョブの ID。"
+                      }
+                    },
+                    "x-added-at": "3.0.x",
+                    "x-last-modified": "3.0.x",
+                    "x-deprecated-since": null
+                  }
+                },
+                "required": [
+                  "jobId"
+                ],
+                "x-added-at": "3.0.x",
+                "x-last-modified": "3.0.x",
+                "x-deprecated-since": null,
+                "description": "Request payload for aborting an import job, identified by the required `jobId`.",
+                "x-i18n": {
+                  "zh-CN": {
+                    "description": "用于中止导入任务的请求负载，通过必填的 `jobId` 指定任务。"
+                  },
+                  "ja-JP": {
+                    "description": "インポートジョブを中止するためのリクエストペイロードで、必須の `jobId` で対象を指定します。"
+                  }
+                }
+              },
+              "example": {
+                "jobId": "job-xxxxxxxxxxxxxxxxxxxxx"
+              }
+            }
+          },
+          "x-added-at": "3.0.x",
+          "x-last-modified": "3.0.x",
+          "x-deprecated-since": null
+        },
+        "responses": {
+          "200": {
+            "description": "Returns an empty object.",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "返回空对象。"
+              },
+              "ja-JP": {
+                "description": "空のオブジェクトを返します。"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "x-tab-label": "success",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "description": "Response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          },
+                          "x-added-at": "3.0.x",
+                          "x-last-modified": "3.0.x",
+                          "x-deprecated-since": null
+                        },
+                        "data": {
+                          "type": "object",
+                          "properties": {},
+                          "description": "An empty result object.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "空结果对象。"
+                            },
+                            "ja-JP": {
+                              "description": "空の結果オブジェクト。"
+                            }
+                          },
+                          "x-added-at": "3.0.x",
+                          "x-last-modified": "3.0.x",
+                          "x-deprecated-since": null
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "data"
+                      ],
+                      "x-added-at": "3.0.x",
+                      "x-last-modified": "3.0.x",
+                      "x-deprecated-since": null,
+                      "description": "Response object that carries `code` alongside either `data` or `message`.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "包含 `code` 以及 `data` 或 `message` 的响应对象。"
+                        },
+                        "ja-JP": {
+                          "description": "`code` と、`data` または `message` を含むレスポンスオブジェクト。"
+                        }
+                      }
+                    },
+                    {
+                      "x-tab-label": "failure",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "description": "Response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          },
+                          "x-added-at": "3.0.x",
+                          "x-last-modified": "3.0.x",
+                          "x-deprecated-since": null
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Error message.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "错误描述。"
+                            },
+                            "ja-JP": {
+                              "description": "エラーメッセージ。"
+                            }
+                          },
+                          "x-added-at": "3.0.x",
+                          "x-last-modified": "3.0.x",
+                          "x-deprecated-since": null
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "x-added-at": "3.0.x",
+                      "x-last-modified": "3.0.x",
+                      "x-deprecated-since": null,
+                      "description": "Response object that carries `code` alongside either `data` or `message`.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "包含 `code` 以及 `data` 或 `message` 的响应对象。"
+                        },
+                        "ja-JP": {
+                          "description": "`code` と、`data` または `message` を含むレスポンスオブジェクト。"
+                        }
+                      }
+                    }
+                  ],
+                  "x-added-at": "3.0.x",
+                  "x-last-modified": "3.0.x",
+                  "x-deprecated-since": null,
+                  "description": "Response body confirming the abort request, carrying `code` together with either `data` or `message`.",
+                  "x-i18n": {
+                    "zh-CN": {
+                      "description": "确认中止请求的响应体，包含 `code` 以及 `data` 或 `message`。"
+                    },
+                    "ja-JP": {
+                      "description": "中止リクエストを確認するレスポンスボディで、`code` と `data` または `message` を含みます。"
+                    }
+                  }
+                },
+                "examples": {
+                  "1": {
+                    "summary": "success",
+                    "x-target-response": "OPTION 1",
+                    "value": {
+                      "code": 0,
+                      "data": {}
+                    }
+                  },
+                  "2": {
+                    "summary": "failure",
+                    "x-target-response": "OPTION 2",
+                    "value": {
+                      "code": 1100,
+                      "message": "import job abort failed"
+                    }
+                  }
+                }
+              }
+            },
+            "x-added-at": "3.0.x",
+            "x-last-modified": "3.0.x",
+            "x-deprecated-since": null
+          }
+        },
+        "security": [],
+        "x-added-at": "3.0.x",
+        "x-last-modified": "3.0.x",
+        "x-deprecated-since": null,
+        "x-include-target": [
+          "milvus"
+        ]
+      }
+    },
+    "/v2/vectordb/jobs/import/commit": {
+      "post": {
+        "operationId": "commitImportJob",
+        "summary": "Commit Import Job",
+        "deprecated": false,
+        "description": "Commits the specified import job so its imported data can become visible.",
+        "x-i18n": {
+          "zh-CN": {
+            "summary": "提交导入任务",
+            "description": "提交指定导入任务，使其导入的数据可以被查询。"
+          },
+          "ja-JP": {
+            "summary": "インポートジョブをコミット",
+            "description": "指定されたインポートジョブをコミットして、インポートされたデータを参照可能にします。"
+          }
+        },
+        "tags": [
+          "Import Operations (V2)"
+        ],
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "The authentication token should be an API key with appropriate privileges.",
+            "required": true,
+            "example": "Bearer {{TOKEN}}",
+            "schema": {
+              "type": "string",
+              "x-added-at": "3.0.x",
+              "x-last-modified": "3.0.x",
+              "x-deprecated-since": null
+            },
+            "x-i18n": {
+              "zh-CN": {
+                "description": "认证令牌，应为具备适当权限的 API 密钥。"
+              },
+              "ja-JP": {
+                "description": "認証トークンは、適切な権限を持つ API key である必要があります。"
+              }
+            },
+            "x-added-at": "3.0.x",
+            "x-last-modified": "3.0.x",
+            "x-deprecated-since": null
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "jobId": {
+                    "type": "string",
+                    "description": "The ID of the import job to commit.",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "要提交的导入任务 ID。"
+                      },
+                      "ja-JP": {
+                        "description": "コミットするインポートジョブの ID。"
+                      }
+                    },
+                    "x-added-at": "3.0.x",
+                    "x-last-modified": "3.0.x",
+                    "x-deprecated-since": null
+                  }
+                },
+                "required": [
+                  "jobId"
+                ],
+                "x-added-at": "3.0.x",
+                "x-last-modified": "3.0.x",
+                "x-deprecated-since": null,
+                "description": "Request body for committing an import job. `jobId` is required and identifies the import job to commit.",
+                "x-i18n": {
+                  "zh-CN": {
+                    "description": "提交导入任务的请求体。`jobId` 为必填项，用于指定要提交的导入任务。"
+                  },
+                  "ja-JP": {
+                    "description": "インポートジョブをコミットするためのリクエストボディです。`jobId` は必須で、コミットするインポートジョブを識別します。"
+                  }
+                }
+              },
+              "example": {
+                "jobId": "job-xxxxxxxxxxxxxxxxxxxxx"
+              }
+            }
+          },
+          "x-added-at": "3.0.x",
+          "x-last-modified": "3.0.x",
+          "x-deprecated-since": null
+        },
+        "responses": {
+          "200": {
+            "description": "Returns an empty object.",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "返回空对象。"
+              },
+              "ja-JP": {
+                "description": "空のオブジェクトを返します。"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "x-tab-label": "success",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "description": "Response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          },
+                          "x-added-at": "3.0.x",
+                          "x-last-modified": "3.0.x",
+                          "x-deprecated-since": null
+                        },
+                        "data": {
+                          "type": "object",
+                          "properties": {},
+                          "description": "An empty result object.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "空结果对象。"
+                            },
+                            "ja-JP": {
+                              "description": "空の結果オブジェクト。"
+                            }
+                          },
+                          "x-added-at": "3.0.x",
+                          "x-last-modified": "3.0.x",
+                          "x-deprecated-since": null
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "data"
+                      ],
+                      "x-added-at": "3.0.x",
+                      "x-last-modified": "3.0.x",
+                      "x-deprecated-since": null,
+                      "description": "A response payload for the import job commit operation; it includes `code` together with `data` or `message`.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "导入任务提交操作返回的响应载荷；包含 `code` 以及 `data` 或 `message`。"
+                        },
+                        "ja-JP": {
+                          "description": "インポートジョブのコミット操作で返されるレスポンスペイロードです。`code` と、`data` または `message` を含みます。"
+                        }
+                      }
+                    },
+                    {
+                      "x-tab-label": "failure",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "description": "Response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          },
+                          "x-added-at": "3.0.x",
+                          "x-last-modified": "3.0.x",
+                          "x-deprecated-since": null
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Error message.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "错误描述。"
+                            },
+                            "ja-JP": {
+                              "description": "エラーメッセージ。"
+                            }
+                          },
+                          "x-added-at": "3.0.x",
+                          "x-last-modified": "3.0.x",
+                          "x-deprecated-since": null
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "x-added-at": "3.0.x",
+                      "x-last-modified": "3.0.x",
+                      "x-deprecated-since": null,
+                      "description": "A response payload for the import job commit operation; it includes `code` together with `data` or `message`.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "导入任务提交操作返回的响应载荷；包含 `code` 以及 `data` 或 `message`。"
+                        },
+                        "ja-JP": {
+                          "description": "インポートジョブのコミット操作で返されるレスポンスペイロードです。`code` と、`data` または `message` を含みます。"
+                        }
+                      }
+                    }
+                  ],
+                  "x-added-at": "3.0.x",
+                  "x-last-modified": "3.0.x",
+                  "x-deprecated-since": null,
+                  "description": "Response returned after an import job commit request is processed.",
+                  "x-i18n": {
+                    "zh-CN": {
+                      "description": "处理导入任务提交请求后返回的响应。"
+                    },
+                    "ja-JP": {
+                      "description": "インポートジョブのコミット要求が処理された後に返されるレスポンスです。"
+                    }
+                  }
+                },
+                "examples": {
+                  "1": {
+                    "summary": "success",
+                    "x-target-response": "OPTION 1",
+                    "value": {
+                      "code": 0,
+                      "data": {}
+                    }
+                  },
+                  "2": {
+                    "summary": "failure",
+                    "x-target-response": "OPTION 2",
+                    "value": {
+                      "code": 1100,
+                      "message": "import job commit failed"
+                    }
+                  }
+                }
+              }
+            },
+            "x-added-at": "3.0.x",
+            "x-last-modified": "3.0.x",
+            "x-deprecated-since": null
+          }
+        },
+        "security": [],
+        "x-added-at": "3.0.x",
+        "x-last-modified": "3.0.x",
+        "x-deprecated-since": null,
+        "x-include-target": [
+          "milvus"
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  },
+  "servers": []
+}

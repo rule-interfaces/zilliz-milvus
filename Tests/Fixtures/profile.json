@@ -1,0 +1,5746 @@
+{
+ "operations": {
+  "GET /v1/vector/collections": "list",
+  "POST /v1/vector/collections/create": "create",
+  "GET /v1/vector/collections/describe": "describe",
+  "POST /v1/vector/collections/drop": "drop",
+  "POST /v1/vector/delete": "delete",
+  "POST /v1/vector/insert": "insert",
+  "POST /v1/vector/upsert": "upsert",
+  "POST /v1/vector/search": "search",
+  "POST /v1/vector/query": "query",
+  "POST /v1/vector/get": "get",
+  "POST /v2/vectordb/entities/delete": "delete",
+  "POST /v2/vectordb/entities/insert": "insert",
+  "POST /v2/vectordb/entities/upsert": "upsert",
+  "POST /v2/vectordb/entities/query": "query",
+  "POST /v2/vectordb/entities/search": "search",
+  "POST /v2/vectordb/entities/hybrid_search": "hybridSearch",
+  "POST /v2/vectordb/entities/get": "get",
+  "POST /v2/vectordb/collections/list": "list",
+  "POST /v2/vectordb/collections/create": "create",
+  "POST /v2/vectordb/collections/flush": "flush",
+  "POST /v2/vectordb/collections/compact": "compact",
+  "POST /v2/vectordb/collections/get_compaction_state": "getCompactionState",
+  "POST /v2/vectordb/collections/describe": "describe",
+  "POST /v2/vectordb/collections/drop": "drop",
+  "POST /v2/vectordb/collections/truncate": "truncate",
+  "POST /v2/vectordb/collections/has": "has",
+  "POST /v2/vectordb/collections/get_stats": "getStats",
+  "POST /v2/vectordb/collections/refresh_load": "refreshLoad",
+  "POST /v2/vectordb/collections/alter_properties": "alterProperties",
+  "POST /v2/vectordb/collections/drop_properties": "dropProperties",
+  "POST /v2/vectordb/collections/fields/add": "add",
+  "POST /v2/vectordb/collections/fields/alter_properties": "alterProperties",
+  "POST /v2/vectordb/collections/rename": "rename",
+  "POST /v2/vectordb/collections/load": "load",
+  "POST /v2/vectordb/collections/release": "release",
+  "POST /v2/vectordb/collections/get_load_state": "getLoadState",
+  "POST /v2/vectordb/collections/add_function": "addFunction",
+  "POST /v2/vectordb/collections/alter_function": "alterFunction",
+  "POST /v2/vectordb/collections/drop_function": "dropFunction",
+  "POST /v2/vectordb/common/run_analyzer": "runAnalyzer",
+  "POST /v2/vectordb/jobs/external_collection/refresh": "refresh",
+  "POST /v2/vectordb/jobs/external_collection/describe": "describe",
+  "POST /v2/vectordb/jobs/external_collection/list": "list",
+  "POST /v2/vectordb/collections/add_function_field": "addFunctionField",
+  "POST /v2/vectordb/collections/drop_function_field": "dropFunctionField",
+  "POST /v2/vectordb/collections/fields/drop": "drop",
+  "POST /v2/vectordb/collections/struct_fields/add": "add",
+  "POST /v2/vectordb/databases/create": "create",
+  "POST /v2/vectordb/databases/list": "list",
+  "POST /v2/vectordb/databases/describe": "describe",
+  "POST /v2/vectordb/databases/alter": "alter",
+  "POST /v2/vectordb/databases/drop_properties": "dropProperties",
+  "POST /v2/vectordb/databases/drop": "drop",
+  "POST /v2/vectordb/databases/alter_properties": "alterProperties",
+  "POST /v2/vectordb/indexes/create": "create",
+  "POST /v2/vectordb/indexes/describe": "describe",
+  "POST /v2/vectordb/indexes/alter_properties": "alterProperties",
+  "POST /v2/vectordb/indexes/drop_properties": "dropProperties",
+  "POST /v2/vectordb/indexes/drop": "drop",
+  "POST /v2/vectordb/indexes/list": "list",
+  "POST /v2/vectordb/partitions/list": "list",
+  "POST /v2/vectordb/partitions/create": "create",
+  "POST /v2/vectordb/partitions/load": "load",
+  "POST /v2/vectordb/partitions/release": "release",
+  "POST /v2/vectordb/partitions/has": "has",
+  "POST /v2/vectordb/partitions/get_stats": "getStats",
+  "POST /v2/vectordb/partitions/drop": "drop",
+  "POST /v2/vectordb/roles/list": "list",
+  "POST /v2/vectordb/roles/describe": "describe",
+  "POST /v2/vectordb/roles/create": "create",
+  "POST /v2/vectordb/roles/grant_privilege": "grantPrivilege",
+  "POST /v2/vectordb/roles/revoke_privilege": "revokePrivilege",
+  "POST /v2/vectordb/roles/drop": "drop",
+  "POST /v2/vectordb/roles/grant_privilege_v2": "grantPrivilegeV2",
+  "POST /v2/vectordb/roles/revoke_privilege_v2": "revokePrivilegeV2",
+  "POST /v2/vectordb/roles/alter": "alter",
+  "POST /v2/vectordb/resource_groups/create": "create",
+  "POST /v2/vectordb/resource_groups/alter": "alter",
+  "POST /v2/vectordb/resource_groups/describe": "describe",
+  "POST /v2/vectordb/resource_groups/list": "list",
+  "POST /v2/vectordb/resource_groups/drop": "drop",
+  "POST /v2/vectordb/resource_groups/transfer_replica": "transferReplica",
+  "POST /v2/vectordb/jobs/import/create": "create",
+  "POST /v2/vectordb/jobs/import/list": "list",
+  "POST /v2/vectordb/jobs/import/get_progress": "getProgress",
+  "POST /v2/vectordb/jobs/import/describe": "describe",
+  "POST /v2/vectordb/jobs/import/abort": "abort",
+  "POST /v2/vectordb/jobs/import/commit": "commit",
+  "POST /v2/vectordb/aliases/list": "list",
+  "POST /v2/vectordb/aliases/describe": "describe",
+  "POST /v2/vectordb/aliases/alter": "alter",
+  "POST /v2/vectordb/aliases/drop": "drop",
+  "POST /v2/vectordb/aliases/create": "create",
+  "POST /v2/vectordb/users/create": "create",
+  "POST /v2/vectordb/users/describe": "describe",
+  "POST /v2/vectordb/users/list": "list",
+  "POST /v2/vectordb/users/drop": "drop",
+  "POST /v2/vectordb/users/update_password": "updatePassword",
+  "POST /v2/vectordb/users/grant_role": "grantRole",
+  "POST /v2/vectordb/users/revoke_role": "revokeRole",
+  "POST /v2/vectordb/privilege_groups/create": "create",
+  "POST /v2/vectordb/privilege_groups/drop": "drop",
+  "POST /v2/vectordb/privilege_groups/list": "list",
+  "POST /v2/vectordb/privilege_groups/add_privileges_to_group": "addPrivilegesToGroup",
+  "POST /v2/vectordb/privilege_groups/remove_privileges_from_group": "removePrivilegesFromGroup",
+  "POST /v2/vectordb/file_resources/add": "add",
+  "POST /v2/vectordb/file_resources/list": "list",
+  "POST /v2/vectordb/file_resources/remove": "remove",
+  "POST /v2/vectordb/jobs/snapshot/describe": "describe",
+  "POST /v2/vectordb/jobs/snapshot/export": "export",
+  "POST /v2/vectordb/jobs/snapshot/list": "list",
+  "POST /v2/vectordb/jobs/snapshot/restore_external": "restoreExternal"
+ },
+ "namespace": "Zilliz.Milvus",
+ "module": "Zilliz Milvus",
+ "outer": "Zilliz",
+ "also": [
+  "Tests/Fixtures/03-vector-operations.json",
+  "Tests/Fixtures/04-vector-operations-v2.json",
+  "Tests/Fixtures/05-collection-operations-v2.json",
+  "Tests/Fixtures/06-database-operations-v2.json",
+  "Tests/Fixtures/07-index-operations-v2.json",
+  "Tests/Fixtures/08-partition-operations-v2.json",
+  "Tests/Fixtures/09-role-operations-v2.json",
+  "Tests/Fixtures/10-resource-group-v2.json",
+  "Tests/Fixtures/11-import-operations-v2.json",
+  "Tests/Fixtures/12-alias-operations-v2.json",
+  "Tests/Fixtures/13-user-operations-v2.json",
+  "Tests/Fixtures/14-privilege-group-operations-v2.json",
+  "Tests/Fixtures/37-file-resource-operations-v2.json",
+  "Tests/Fixtures/38-snapshot-operations-v2.json"
+ ],
+ "renames": {
+  "Tests/Fixtures/06-database-operations-v2.json": {
+   "EmptyResponse": "EmptyResponse2"
+  },
+  "Tests/Fixtures/09-role-operations-v2.json": {
+   "EmptyResponse": "EmptyResponse3"
+  },
+  "Tests/Fixtures/14-privilege-group-operations-v2.json": {
+   "EmptyResponse": "EmptyResponse4"
+  },
+  "Tests/Fixtures/37-file-resource-operations-v2.json": {
+   "EmptyResponse": "EmptyResponse5",
+   "ErrorResponse": "ErrorResponse2"
+  },
+  "Tests/Fixtures/38-snapshot-operations-v2.json": {
+   "EmptyResponse": "EmptyResponse5",
+   "ErrorResponse": "ErrorResponse2"
+  }
+ },
+ "omitted": [
+  "Authorization"
+ ],
+ "corrections": {
+  "paths": {
+   "/v1/vector/collections": {
+    "get": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "description": "A success response.",
+          "x-i18n-langs": [
+           "zh-CN"
+          ],
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "array",
+            "items": {
+             "type": "string",
+             "description": "A collection name."
+            },
+            "description": "Response payload which is a list of collection names."
+           }
+          },
+          "oneOf": null
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "/v1/vector/collections/create": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "object",
+            "description": "Response payload which is an empty object.",
+            "properties": {}
+           }
+          },
+          "description": "A single response payload returned by the Collection creation operation.",
+          "oneOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v1/vector/collections"
+   },
+   "/v1/vector/collections/describe": {
+    "get": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "response code."
+           },
+           "data": {
+            "type": "object",
+            "description": "Response payload which carries the collection details.",
+            "properties": {
+             "collectionName": {
+              "type": "string",
+              "description": "The name of the collection."
+             },
+             "description": {
+              "type": "string",
+              "description": "An optional description of the collection."
+             },
+             "fields": {
+              "type": "array",
+              "items": {
+               "type": "object",
+               "description": "A field object",
+               "properties": {
+                "autoId": {
+                 "type": "boolean",
+                 "description": "Whether the primary key automatically increments. This field applies only when the current field is the primary key."
+                },
+                "description": {
+                 "type": "string",
+                 "description": "An optional description of the field."
+                },
+                "name": {
+                 "type": "string",
+                 "description": "The name of the field."
+                },
+                "primaryKey": {
+                 "type": "boolean",
+                 "description": "Whether the field is a primary field."
+                },
+                "type": {
+                 "type": "string",
+                 "description": "The data type of the values in this field."
+                }
+               }
+              },
+              "description": "An field array"
+             },
+             "indexes": {
+              "type": "array",
+              "items": {
+               "type": "object",
+               "description": "An index object",
+               "properties": {
+                "fieldName": {
+                 "type": "string",
+                 "description": "The name of the indexed field."
+                },
+                "indexName": {
+                 "type": "string",
+                 "description": "The name of the generated index files."
+                },
+                "metricType": {
+                 "type": "string",
+                 "description": "The metric type used to measure similarity between vectors"
+                }
+               }
+              },
+              "description": "An index array"
+             },
+             "load": {
+              "type": "string",
+              "description": "The load status of the collection.",
+              "enum": [
+               "unload",
+               "loading",
+               "loaded"
+              ]
+             },
+             "shardsNum": {
+              "type": "integer",
+              "description": "The number of shards in the collection."
+             },
+             "enableDynamicField": {
+              "type": "boolean",
+              "description": "Whether the dynamic field feature is enabled for this collection."
+             }
+            }
+           }
+          },
+          "description": "An object describing a Collection returned by the describe operation.",
+          "anyOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v1/vector/collections"
+   },
+   "/v1/vector/collections/drop": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "object",
+            "description": "Returns an empty object.",
+            "properties": {}
+           }
+          },
+          "description": "An object returned when a Collection is dropped successfully.",
+          "anyOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v1/vector/collections"
+   },
+   "/v1/vector/delete": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "object",
+            "description": "Response payload which is an empty object.",
+            "properties": {}
+           }
+          },
+          "description": "An object returned when the delete operation succeeds.",
+          "oneOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v1/vector"
+   },
+   "/v1/vector/insert": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "object",
+            "description": "Response payload which is the statistics on the insert results.",
+            "properties": {
+             "insertCount": {
+              "type": "integer",
+              "description": "The number of inserted entities."
+             },
+             "insertIds": {
+              "type": "array",
+              "items": {
+               "type": "string",
+               "description": "The ID of an inserted entity."
+              },
+              "description": "Response payload which is an array of the IDs of inserted entities."
+             }
+            }
+           }
+          },
+          "description": "A possible response body for a successful insert request.",
+          "oneOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v1/vector"
+   },
+   "/v1/vector/upsert": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "object",
+            "description": "Response payload.",
+            "properties": {
+             "upsertCount": {
+              "type": "integer",
+              "description": "The number of upserted entities."
+             },
+             "upsertIds": {
+              "type": "array",
+              "items": {
+               "type": "string",
+               "description": "An ID of an upserted entity."
+              },
+              "description": "An array of the IDs of inserted entities."
+             }
+            }
+           }
+          },
+          "description": "A possible response body for a successful upsert request.",
+          "anyOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v1/vector"
+   },
+   "/v1/vector/search": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "array",
+            "description": "Response payload that carries the search results.",
+            "items": {
+             "type": "object",
+             "description": "Search results. By default, each entity object carries the `id` and `distance` fields. If `outputFields` is specified, the entity object also carries the specified fields.",
+             "properties": {
+              "id": {
+               "type": "integer",
+               "description": "The ID of the entity."
+              },
+              "distance": {
+               "type": "number",
+               "format": "float32",
+               "description": "The similarity score of the entity to the query vector."
+              }
+             }
+            }
+           }
+          },
+          "description": "A possible response body for a successful vector search request.",
+          "anyOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v1/vector"
+   },
+   "/v1/vector/query": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "array",
+            "description": "Response payload which is an array of objects that contain the specified output fields and their corresponding values.",
+            "items": {
+             "type": "object",
+             "description": "Response payload which is an object that contains the specified output fields and their corresponding values.",
+             "properties": {}
+            }
+           }
+          },
+          "description": "A possible response body for a successful query request.",
+          "anyOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v1/vector"
+   },
+   "/v1/vector/get": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "array",
+            "description": "Query results.",
+            "items": {
+             "type": "object",
+             "description": "An entity object.",
+             "properties": {}
+            }
+           }
+          },
+          "description": "One of the possible result shapes returned by a successful get request.",
+          "anyOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v1/vector"
+   },
+   "/v2/vectordb/entities/delete": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "cost": {
+            "type": "integer",
+            "description": "Cost of this operation.<include target=\"zilliz\"> This applies to free and serverless clusters only, indicating the vCU usage of the current request.</include>"
+           },
+           "data": {
+            "type": "object",
+            "description": "Response payload containing the number of entities deleted.",
+            "properties": {
+             "deleteCount": {
+              "type": "integer",
+              "description": "The number of entities removed by the request."
+             }
+            }
+           }
+          },
+          "description": "One of the possible result shapes returned by a successful delete request.",
+          "oneOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/entities"
+   },
+   "/v2/vectordb/entities/insert": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "cost": {
+            "type": "integer",
+            "description": "Cost of this operation.<include target=\"zilliz\"> This applies to free and serverless clusters only, indicating the vCU usage of the current request.</include>"
+           },
+           "data": {
+            "type": "object",
+            "description": "Response payload which carries the results of this operation.",
+            "properties": {
+             "insertCount": {
+              "type": "integer",
+              "description": "The number of inserted entities."
+             },
+             "insertIds": {
+              "type": "array",
+              "items": {
+               "description": "The ID of an inserted entity.",
+               "oneOf": [
+                {
+                 "type": "integer"
+                },
+                {
+                 "type": "string"
+                }
+               ]
+              },
+              "description": "An array of the IDs of inserted entities. Note: IDs are returned as strings unless the request includes the header `Accept-Type-Allow-Int64: true`."
+             }
+            }
+           }
+          },
+          "description": "A response payload variant returned by the insert operation.",
+          "anyOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/entities"
+   },
+   "/v2/vectordb/entities/upsert": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "cost": {
+            "type": "integer",
+            "description": "Cost of this operation.<include target=\"zilliz\"> This applies to free and serverless clusters only, indicating the vCU usage of the current request.</include>"
+           },
+           "data": {
+            "type": "object",
+            "description": "Response payload which carries the result of the upsert operation.",
+            "properties": {
+             "upsertCount": {
+              "type": "integer",
+              "description": "The number of upserted entities."
+             },
+             "upsertIds": {
+              "type": "array",
+              "items": {
+               "description": "The ID of an upserted entity.",
+               "oneOf": [
+                {
+                 "type": "integer"
+                },
+                {
+                 "type": "string"
+                }
+               ]
+              },
+              "description": "An array of the IDs of upserted entities. Note: IDs are returned as strings unless the request includes the header `Accept-Type-Allow-Int64: true`."
+             }
+            }
+           },
+           "scanned_remote_bytes": {
+            "type": "integer",
+            "description": "Returned when the deployment uses tiered storage with usage tracking enabled and the operation reads from remote/disk storage. Omitted when all data is served from local cache."
+           },
+           "scanned_total_bytes": {
+            "type": "integer",
+            "description": "Returned when the deployment uses tiered storage with usage tracking enabled and the operation reads from remote/disk storage. Omitted when all data is served from local cache."
+           },
+           "cache_hit_ratio": {
+            "type": "number",
+            "description": "Returned when the deployment uses tiered storage with usage tracking enabled and the operation reads from remote/disk storage. Omitted when all data is served from local cache."
+           }
+          },
+          "description": "A response payload variant returned by the upsert operation.",
+          "anyOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/entities"
+   },
+   "/v2/vectordb/entities/query": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "cost": {
+            "type": "integer",
+            "description": "Cost of this operation.<include target=\"zilliz\"> This applies to free and serverless clusters only, indicating the vCU usage of the current request.</include>"
+           },
+           "data": {
+            "type": "array",
+            "description": "A list of dictionaries with each dictionary representing a queried entity.",
+            "items": {
+             "type": "object",
+             "properties": {
+              "id": {
+               "oneOf": [
+                {
+                 "type": "integer"
+                },
+                {
+                 "type": "string"
+                }
+               ],
+               "description": "The primary key value of the returned entity. Milvus primary keys are Int64 or VarChar depending on the collection schema, so the value may arrive as a number or a string."
+              },
+              "grp": {
+               "type": "string",
+               "description": "The group that this result belongs to, present when groupingField is specified."
+              },
+              "count(*)": {
+               "type": "number",
+               "description": "The aggregated count of the group, present when a group-by count-only query is performed."
+              }
+             },
+             "description": "An entity object",
+             "additionalProperties": true
+            }
+           },
+           "scanned_remote_bytes": {
+            "type": "integer",
+            "description": "Returned when the deployment uses tiered storage with usage tracking enabled and the operation reads from remote/disk storage. Omitted when all data is served from local cache."
+           },
+           "scanned_total_bytes": {
+            "type": "integer",
+            "description": "Returned when the deployment uses tiered storage with usage tracking enabled and the operation reads from remote/disk storage. Omitted when all data is served from local cache."
+           },
+           "cache_hit_ratio": {
+            "type": "number",
+            "description": "Returned when the deployment uses tiered storage with usage tracking enabled and the operation reads from remote/disk storage. Omitted when all data is served from local cache."
+           }
+          },
+          "description": "A response payload variant that the query operation can return.",
+          "anyOf": null
+         }
+        }
+       }
+      }
+     },
+     "parameters": [
+      {
+       "name": "Authorization",
+       "in": "header",
+       "description": "The authentication token should be <include target=\"zilliz\">an API key with appropriate privileges or </include>a pair of colon-joined username and password, like `username:password`. If you are using a project endpoint, only a valid API key with sufficient permissions applies.",
+       "required": false,
+       "schema": {
+        "type": "string"
+       }
+      },
+      {
+       "$ref": "#/components/parameters/FloatVectorEncodingHeader"
+      }
+     ]
+    },
+    "x-place": "/v2/vectordb/entities"
+   },
+   "/v2/vectordb/entities/search": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "cost": {
+            "type": "integer",
+            "description": "Cost of this operation.<include target=\"zilliz\"> This applies to free and serverless clusters only, indicating the vCU usage of the current request.</include>"
+           },
+           "data": {
+            "type": "array",
+            "description": "A list of entity objects.",
+            "items": {
+             "type": "object",
+             "description": "An entity object.",
+             "properties": {
+              "id": {
+               "oneOf": [
+                {
+                 "type": "integer"
+                },
+                {
+                 "type": "string"
+                }
+               ],
+               "description": "The primary key value of the returned entity. Milvus primary keys are Int64 or VarChar depending on the collection schema, so the value may arrive as a number or a string."
+              },
+              "distance": {
+               "type": "number",
+               "description": "The similarity distance between the query vector and this returned entity."
+              },
+              "grp": {
+               "type": "string",
+               "description": "The group that this result belongs to, present when groupingField is specified."
+              },
+              "buckets": {
+               "type": "array",
+               "items": {
+                "type": "object",
+                "properties": {
+                 "count": {
+                  "type": "number",
+                  "description": "The number of entities aggregated into this bucket."
+                 },
+                 "hits": {
+                  "type": "array",
+                  "items": {
+                   "type": "object",
+                   "additionalProperties": true
+                  },
+                  "description": "The search results aggregated into this bucket."
+                 },
+                 "key": {
+                  "type": "array",
+                  "items": {
+                   "type": "object",
+                   "properties": {
+                    "fieldId": {
+                     "type": "integer",
+                     "description": "The ID of the field that defines this bucket."
+                    },
+                    "fieldName": {
+                     "type": "string",
+                     "description": "The name of the field that defines this bucket."
+                    }
+                   },
+                   "additionalProperties": true
+                  },
+                  "description": "The key values that define this bucket."
+                 },
+                 "metrics": {
+                  "type": "object",
+                  "properties": {
+                   "avg": {
+                    "type": "number",
+                    "description": "The average distance of the hits in this bucket."
+                   },
+                   "max": {
+                    "type": "number",
+                    "description": "The maximum distance of the hits in this bucket."
+                   },
+                   "min": {
+                    "type": "number",
+                    "description": "The minimum distance of the hits in this bucket."
+                   },
+                   "n": {
+                    "type": "number",
+                    "description": "The number of hits aggregated into this bucket."
+                   },
+                   "total": {
+                    "type": "number",
+                    "description": "The total distance of the hits in this bucket."
+                   }
+                  },
+                  "description": "Aggregation metrics computed over the hits in this bucket."
+                 },
+                 "subGroups": {
+                  "type": "array",
+                  "items": {
+                   "type": "object",
+                   "additionalProperties": true
+                  },
+                  "description": "Nested sub-groups of this bucket."
+                 }
+                }
+               },
+               "description": "Aggregated search buckets, present when searchAggregation is specified."
+              }
+             },
+             "additionalProperties": true
+            }
+           },
+           "recalls": {
+            "type": "array",
+            "description": "Recall values for each search result group.",
+            "items": {
+             "type": "number",
+             "description": "The recall value for one search result group."
+            }
+           },
+           "topks": {
+            "type": "array",
+            "description": "The number of top-K results returned for each query vector.",
+            "items": {
+             "type": "integer",
+             "description": "The number of top-K results returned for one query vector."
+            }
+           },
+           "scanned_remote_bytes": {
+            "type": "integer",
+            "description": "Returned when the deployment uses tiered storage with usage tracking enabled and the operation reads from remote/disk storage. Omitted when all data is served from local cache."
+           },
+           "scanned_total_bytes": {
+            "type": "integer",
+            "description": "Returned when the deployment uses tiered storage with usage tracking enabled and the operation reads from remote/disk storage. Omitted when all data is served from local cache."
+           },
+           "cache_hit_ratio": {
+            "type": "number",
+            "description": "Returned when the deployment uses tiered storage with usage tracking enabled and the operation reads from remote/disk storage. Omitted when all data is served from local cache."
+           },
+           "aggTopks": {
+            "type": "array",
+            "items": {
+             "type": "number"
+            },
+            "description": "The top-k limits of the aggregated search branches, present when searchAggregation is specified."
+           }
+          },
+          "description": "One form of the successful response body, carrying the search results together with the `topks` and `recalls` arrays that describe each returned result group.",
+          "anyOf": null
+         }
+        }
+       }
+      }
+     },
+     "requestBody": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "properties": {
+          "ids": {
+           "items": {
+            "type": null
+           }
+          },
+          "consistencyLevel": {
+           "enum": [
+            "Strong",
+            "Eventually",
+            "Session",
+            "Bounded"
+           ]
+          },
+          "data": {
+           "type": "array",
+           "items": {
+            "oneOf": [
+             {
+              "title": "vector",
+              "type": "array",
+              "items": {
+               "type": "number"
+              }
+             },
+             {
+              "title": "text",
+              "type": "string"
+             },
+             {
+              "title": "sparse",
+              "type": "object",
+              "additionalProperties": {
+               "type": "number"
+              }
+             }
+            ],
+            "type": null,
+            "items": null
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "parameters": [
+      {
+       "name": "Authorization",
+       "in": "header",
+       "description": "The authentication token should be <include target=\"zilliz\">an API key with appropriate privileges or </include>a pair of colon-joined username and password, like `username:password`. If you are using a project endpoint, only a valid API key with sufficient permissions applies.",
+       "required": true,
+       "schema": {
+        "type": "string"
+       }
+      },
+      {
+       "$ref": "#/components/parameters/FloatVectorEncodingHeader"
+      }
+     ]
+    },
+    "x-place": "/v2/vectordb/entities"
+   },
+   "/v2/vectordb/entities/hybrid_search": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "cost": {
+            "type": "integer",
+            "description": "Cost of this operation.<include target=\"zilliz\"> This applies to free and serverless clusters only, indicating the vCU usage of the current request.</include>"
+           },
+           "data": {
+            "type": "array",
+            "description": "Search results",
+            "items": {
+             "type": "object",
+             "description": "An entity object.",
+             "properties": {
+              "id": {
+               "oneOf": [
+                {
+                 "type": "integer"
+                },
+                {
+                 "type": "string"
+                }
+               ],
+               "description": "The primary key value of the returned entity. Milvus primary keys are Int64 or VarChar depending on the collection schema, so the value may arrive as a number or a string."
+              },
+              "distance": {
+               "type": "number",
+               "description": "The similarity distance between the query vector and this returned entity."
+              },
+              "grp": {
+               "type": "string",
+               "description": "The group that this result belongs to, present when groupingField is specified."
+              }
+             },
+             "additionalProperties": true
+            }
+           },
+           "topks": {
+            "type": "array",
+            "description": "The number of top-K results returned for each query vector.",
+            "items": {
+             "type": "integer",
+             "description": "The number of top-K results returned for a single query vector."
+            }
+           },
+           "scanned_remote_bytes": {
+            "type": "integer",
+            "description": "Returned when the deployment uses tiered storage with usage tracking enabled and the operation reads from remote/disk storage. Omitted when all data is served from local cache."
+           },
+           "scanned_total_bytes": {
+            "type": "integer",
+            "description": "Returned when the deployment uses tiered storage with usage tracking enabled and the operation reads from remote/disk storage. Omitted when all data is served from local cache."
+           },
+           "cache_hit_ratio": {
+            "type": "number",
+            "description": "Returned when the deployment uses tiered storage with usage tracking enabled and the operation reads from remote/disk storage. Omitted when all data is served from local cache."
+           }
+          },
+          "description": "A response object returned by the hybrid search operation.",
+          "anyOf": null
+         }
+        }
+       }
+      }
+     },
+     "requestBody": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "properties": {
+          "consistencyLevel": {
+           "enum": [
+            "Strong",
+            "Eventually",
+            "Session",
+            "Bounded"
+           ]
+          },
+          "search": {
+           "type": "array",
+           "items": {
+            "description": "Search parameter for a vector field.",
+            "type": "object",
+            "properties": {
+             "data": {
+              "type": "array",
+              "items": {
+               "oneOf": [
+                {
+                 "title": "vector",
+                 "type": "array",
+                 "items": {
+                  "type": "number"
+                 }
+                },
+                {
+                 "title": "text",
+                 "type": "string"
+                },
+                {
+                 "title": "sparse",
+                 "type": "object",
+                 "additionalProperties": {
+                  "type": "number"
+                 }
+                }
+               ],
+               "type": null,
+               "items": null
+              }
+             },
+             "annsField": {
+              "type": "string",
+              "description": "The name of the vector field."
+             },
+             "filter": {
+              "type": "string",
+              "description": "A boolean expression filter."
+             },
+             "groupingField": {
+              "type": "string",
+              "description": "The name of the field that serve as the aggregation criteria."
+             },
+             "metricType": {
+              "type": "string",
+              "description": "The name of the metric type that applies to the current search. The value should be the same as the metric type of the target collection.",
+              "enum": [
+               "L2",
+               "IP",
+               "COSINE"
+              ],
+              "default": "COSINE"
+             },
+             "limit": {
+              "type": "integer",
+              "description": "The number of entities to return."
+             },
+             "offset": {
+              "type": "integer",
+              "description": "The number of entities to skip in the returned entities."
+             },
+             "params": {
+              "description": "Extra search parameters.",
+              "type": "object",
+              "properties": {
+               "radius": {
+                "type": "number",
+                "format": "float64",
+                "description": "Determines the threshold of least similarity. When setting metric_type to L2, ensure that this value is greater than that of range_filter. Otherwise, this value should be lower than that of range_filter. "
+               },
+               "range_filter": {
+                "type": "number",
+                "format": "float64",
+                "description": "Refines the search to vectors within a specific similarity range. When setting metric_type to IP or COSINE, ensure that this value is greater than that of radius. Otherwise, this value should be lower than that of radius. "
+               }
+              }
+             },
+             "exprParams": {
+              "type": "object",
+              "description": "Expression template parameter values for parameterized filter expressions."
+             },
+             "functionChains": {
+              "type": "array",
+              "items": {
+               "type": "object",
+               "properties": {
+                "name": {
+                 "type": "string",
+                 "description": "The name of the function to apply."
+                },
+                "ops": {
+                 "type": "array",
+                 "items": {
+                  "type": "object",
+                  "properties": {
+                   "expr": {
+                    "type": "object",
+                    "properties": {
+                     "args": {
+                      "type": "array",
+                      "items": {
+                       "type": "object",
+                       "properties": {
+                        "column": {
+                         "type": "string",
+                         "description": "The name of the column used as this argument. Exactly one of `column` and `literal` must be specified."
+                        },
+                        "literal": {
+                         "description": "A literal value. Exactly one of `column` and `literal` must be specified."
+                        }
+                       },
+                       "description": "One argument of the expression, given either as a column reference or a literal value."
+                      },
+                      "description": "The ordered arguments passed to the expression."
+                     },
+                     "name": {
+                      "type": "string",
+                      "description": "The name of the expression to evaluate for this operation."
+                     },
+                     "params": {
+                      "type": "object",
+                      "additionalProperties": true,
+                      "description": "Expression parameters in key-value pairs."
+                     }
+                    },
+                    "description": "An optional expression evaluated by this operation."
+                   },
+                   "inputs": {
+                    "type": "array",
+                    "items": {
+                     "type": "string",
+                     "description": "An input column name for the operation."
+                    },
+                    "description": "The input column names for the operation."
+                   },
+                   "op": {
+                    "type": "string",
+                    "description": "The operation to apply within the function chain."
+                   },
+                   "outputs": {
+                    "type": "array",
+                    "items": {
+                     "type": "string",
+                     "description": "An output column name produced by the operation."
+                    },
+                    "description": "The output column names produced by the operation."
+                   },
+                   "params": {
+                    "type": "object",
+                    "additionalProperties": true,
+                    "description": "Operation parameters in key-value pairs."
+                   }
+                  },
+                  "description": "One operation in the function chain, carrying the operation type, its inputs and outputs, and an optional expression to evaluate."
+                 },
+                 "description": "The ordered operations executed by the function chain."
+                },
+                "stage": {
+                 "type": "string",
+                 "description": "The execution stage of the function chain. Supported value: `FunctionChainStageL2Rerank`."
+                }
+               },
+               "description": "A function chain applied during search reranking, combining a named chain, its ordered operations, and the stage at which it executes."
+              },
+              "description": "Function chains applied during search reranking."
+             }
+            },
+            "required": [
+             "data",
+             "limit"
+            ]
+           },
+           "description": "The search parameters"
+          }
+         }
+        }
+       }
+      }
+     },
+     "parameters": [
+      {
+       "name": "Authorization",
+       "in": "header",
+       "description": "The authentication token should be <include target=\"zilliz\">an API key with appropriate privileges or </include>a pair of colon-joined username and password, like `username:password`. If you are using a project endpoint, only a valid API key with sufficient permissions applies.",
+       "required": true,
+       "schema": {
+        "type": "string"
+       }
+      },
+      {
+       "$ref": "#/components/parameters/FloatVectorEncodingHeader"
+      }
+     ]
+    },
+    "x-place": "/v2/vectordb/entities"
+   },
+   "/v2/vectordb/entities/get": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "cost": {
+            "type": "integer",
+            "description": "Cost of this operation.<include target=\"zilliz\"> This applies to free and serverless clusters only, indicating the vCU usage of the current request.</include>"
+           },
+           "data": {
+            "type": "array",
+            "description": "Query results.",
+            "items": {
+             "type": "object",
+             "description": "An entity object.",
+             "properties": {
+              "id": {
+               "oneOf": [
+                {
+                 "type": "integer"
+                },
+                {
+                 "type": "string"
+                }
+               ],
+               "description": "The primary key value of the returned entity. Milvus primary keys are Int64 or VarChar depending on the collection schema, so the value may arrive as a number or a string."
+              }
+             },
+             "additionalProperties": true
+            }
+           },
+           "scanned_remote_bytes": {
+            "type": "integer",
+            "description": "Returned when the deployment uses tiered storage with usage tracking enabled and the operation reads from remote/disk storage. Omitted when all data is served from local cache."
+           },
+           "scanned_total_bytes": {
+            "type": "integer",
+            "description": "Returned when the deployment uses tiered storage with usage tracking enabled and the operation reads from remote/disk storage. Omitted when all data is served from local cache."
+           },
+           "cache_hit_ratio": {
+            "type": "number",
+            "description": "Returned when the deployment uses tiered storage with usage tracking enabled and the operation reads from remote/disk storage. Omitted when all data is served from local cache."
+           }
+          },
+          "description": "A response object returned by the get operation, carrying the outcome of the request.",
+          "anyOf": null
+         }
+        }
+       }
+      }
+     },
+     "requestBody": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "properties": {
+          "consistencyLevel": {
+           "enum": [
+            "Strong",
+            "Eventually",
+            "Session",
+            "Bounded"
+           ]
+          }
+         }
+        }
+       }
+      }
+     },
+     "parameters": [
+      {
+       "name": "Authorization",
+       "in": "header",
+       "description": "The authentication token should be <include target=\"zilliz\">an API key with appropriate privileges or </include>a pair of colon-joined username and password, like `username:password`. If you are using a project endpoint, only a valid API key with sufficient permissions applies.",
+       "required": true,
+       "schema": {
+        "type": "string"
+       }
+      },
+      {
+       "$ref": "#/components/parameters/FloatVectorEncodingHeader"
+      }
+     ]
+    },
+    "x-place": "/v2/vectordb/entities"
+   },
+   "/v2/vectordb/collections/list": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "description": "Response code.",
+            "type": "integer"
+           },
+           "data": {
+            "type": "array",
+            "items": {
+             "type": "string",
+             "description": "A collection name."
+            },
+            "description": "Response payload which is a list of collection names."
+           }
+          },
+          "description": "The response body containing the Collections returned by the list operation.",
+          "oneOf": null
+         }
+        }
+       }
+      }
+     },
+     "requestBody": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "properties": {
+          "dbName": {
+           "$ref": null,
+           "type": "string",
+           "description": "The name of the database which the collection belongs to. Setting this to a non-existing database results in an error. If not specified, the default database applies.",
+           "x-added-at": "2.6.x",
+           "x-last-modified": "2.6.x",
+           "x-deprecated-since": null
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/collections"
+   },
+   "/v2/vectordb/collections/create": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "object",
+            "properties": {},
+            "description": "The response payload object. Its contents depend on the operation that returns it."
+           }
+          },
+          "description": "A generic response envelope returned by operations that carry no operation-specific result data. It still includes a `data` object.",
+          "anyOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/collections"
+   },
+   "/v2/vectordb/collections/flush": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "object",
+            "properties": {},
+            "description": "The response payload object. Its contents depend on the operation that returns it."
+           }
+          },
+          "description": "A generic response envelope returned by operations that carry no operation-specific result data. It still includes a `data` object.",
+          "oneOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/collections"
+   },
+   "/v2/vectordb/collections/compact": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "object",
+            "properties": {
+             "compactionID": {
+              "type": "integer",
+              "description": "The ID of the compaction task that has been started.",
+              "format": "int64"
+             }
+            },
+            "description": "The response payload object. Its contents depend on the operation that returns it."
+           }
+          },
+          "description": "A generic response envelope returned by operations that carry no operation-specific result data. It still includes a `data` object.",
+          "oneOf": null
+         }
+        }
+       }
+      }
+     },
+     "requestBody": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "properties": {
+          "dbName": {
+           "$ref": null,
+           "type": "string",
+           "description": "The name of the database which the collection belongs to. Setting this to a non-existing database results in an error. If not specified, the default database applies.",
+           "x-added-at": "2.6.x",
+           "x-last-modified": "2.6.x",
+           "x-deprecated-since": null
+          },
+          "collectionName": {
+           "$ref": null,
+           "type": "string",
+           "description": "The name of the target collection.\nSetting this to a non-existing collection results in an error.",
+           "x-added-at": "2.6.x",
+           "x-last-modified": "2.6.x",
+           "x-deprecated-since": null
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/collections"
+   },
+   "/v2/vectordb/collections/get_compaction_state": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "object",
+            "properties": {
+             "compactionID": {
+              "type": "integer",
+              "description": "The ID of the compaction task.",
+              "format": "int64"
+             },
+             "state": {
+              "type": "string",
+              "description": "The state of the compaction task."
+             },
+             "executingPlanNumber": {
+              "type": "number",
+              "description": "The number of executing plans."
+             },
+             "timeoutPlanNumber": {
+              "type": "number",
+              "description": "The number of timeout plans."
+             },
+             "completedPlanNumber": {
+              "type": "number",
+              "description": "The number of completed plans."
+             }
+            },
+            "description": "The response payload that carries the compaction state result."
+           }
+          },
+          "description": "Response containing the compaction state.",
+          "oneOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/collections"
+   },
+   "/v2/vectordb/collections/describe": {
+    "post": {
+     "x-refused-success": true
+    },
+    "x-place": "/v2/vectordb/collections"
+   },
+   "/v2/vectordb/collections/drop": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "object",
+            "properties": {},
+            "description": "The response payload object. Its contents depend on the operation that returns it."
+           }
+          },
+          "description": "A generic response envelope returned by operations that carry no operation-specific result data. It still includes a `data` object.",
+          "anyOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/collections"
+   },
+   "/v2/vectordb/collections/truncate": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "object",
+            "properties": {},
+            "description": "The response payload object. Its contents depend on the operation that returns it."
+           }
+          },
+          "description": "A generic response envelope returned by operations that carry no operation-specific result data. It still includes a `data` object.",
+          "anyOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/collections"
+   },
+   "/v2/vectordb/collections/has": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "description": "Response code.",
+            "type": "integer"
+           },
+           "data": {
+            "type": "object",
+            "description": "Response payload which carries a boolean value.",
+            "properties": {
+             "has": {
+              "type": "boolean",
+              "description": "A boolean value indicates whether the specified collection exists."
+             }
+            }
+           }
+          },
+          "description": "The response body indicating whether a specified Collection exists.",
+          "anyOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/collections"
+   },
+   "/v2/vectordb/collections/get_stats": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "description": "Response code.",
+            "type": "integer"
+           },
+           "data": {
+            "type": "object",
+            "description": "Statistics of the specified collection",
+            "properties": {
+             "rowCount": {
+              "type": "integer",
+              "description": "The number of entities."
+             }
+            }
+           }
+          },
+          "description": "The response body that returns statistics for a Collection.",
+          "anyOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/collections"
+   },
+   "/v2/vectordb/collections/refresh_load": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "object",
+            "properties": {},
+            "description": "The response payload object. Its contents depend on the operation that returns it."
+           }
+          },
+          "description": "A generic response envelope returned by operations that carry no operation-specific result data. It still includes a `data` object.",
+          "oneOf": null
+         }
+        }
+       }
+      }
+     },
+     "requestBody": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "properties": {
+          "dbName": {
+           "$ref": null,
+           "type": "string",
+           "description": "The name of the database which the collection belongs to. Setting this to a non-existing database results in an error. If not specified, the default database applies.",
+           "x-added-at": "2.6.x",
+           "x-last-modified": "2.6.x",
+           "x-deprecated-since": null
+          },
+          "collectionName": {
+           "$ref": null,
+           "type": "string",
+           "description": "The name of the target collection.\nSetting this to a non-existing collection results in an error.",
+           "x-added-at": "2.6.x",
+           "x-last-modified": "2.6.x",
+           "x-deprecated-since": null
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/collections"
+   },
+   "/v2/vectordb/collections/alter_properties": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "object",
+            "properties": {},
+            "description": "The response payload object. Its contents depend on the operation that returns it."
+           }
+          },
+          "description": "A generic response envelope returned by operations that carry no operation-specific result data. It still includes a `data` object.",
+          "oneOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/collections"
+   },
+   "/v2/vectordb/collections/drop_properties": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "object",
+            "properties": {},
+            "description": "The response payload object. Its contents depend on the operation that returns it."
+           }
+          },
+          "description": "A generic response envelope returned by operations that carry no operation-specific result data. It still includes a `data` object.",
+          "oneOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/collections"
+   },
+   "/v2/vectordb/collections/fields/add": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "object",
+            "properties": {},
+            "description": "The response payload object. Its contents depend on the operation that returns it."
+           }
+          },
+          "description": "A generic response envelope returned by operations that carry no operation-specific result data. It still includes a `data` object.",
+          "oneOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/collections/fields"
+   },
+   "/v2/vectordb/collections/fields/alter_properties": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "object",
+            "properties": {},
+            "description": "The response payload object. Its contents depend on the operation that returns it."
+           }
+          },
+          "description": "A generic response envelope returned by operations that carry no operation-specific result data. It still includes a `data` object.",
+          "oneOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/collections/fields"
+   },
+   "/v2/vectordb/collections/rename": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "object",
+            "properties": {},
+            "description": "The response payload object. Its contents depend on the operation that returns it."
+           }
+          },
+          "description": "A generic response envelope returned by operations that carry no operation-specific result data. It still includes a `data` object.",
+          "anyOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/collections"
+   },
+   "/v2/vectordb/collections/load": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "object",
+            "properties": {},
+            "description": "The response payload object. Its contents depend on the operation that returns it."
+           }
+          },
+          "description": "A generic response envelope returned by operations that carry no operation-specific result data. It still includes a `data` object.",
+          "anyOf": null
+         }
+        }
+       }
+      }
+     },
+     "requestBody": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "properties": {
+          "dbName": {
+           "$ref": null,
+           "type": "string",
+           "description": "The name of the database which the collection belongs to. Setting this to a non-existing database results in an error. If not specified, the default database applies.",
+           "x-added-at": "2.6.x",
+           "x-last-modified": "2.6.x",
+           "x-deprecated-since": null
+          },
+          "collectionName": {
+           "$ref": null,
+           "type": "string",
+           "description": "The name of the target collection.\nSetting this to a non-existing collection results in an error.",
+           "x-added-at": "2.6.x",
+           "x-last-modified": "2.6.x",
+           "x-deprecated-since": null
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/collections"
+   },
+   "/v2/vectordb/collections/release": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "object",
+            "properties": {},
+            "description": "The response payload object. Its contents depend on the operation that returns it."
+           }
+          },
+          "description": "A generic response envelope returned by operations that carry no operation-specific result data. It still includes a `data` object.",
+          "anyOf": null
+         }
+        }
+       }
+      }
+     },
+     "requestBody": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "properties": {
+          "dbName": {
+           "$ref": null,
+           "type": "string",
+           "description": "The name of the database which the collection belongs to. Setting this to a non-existing database results in an error. If not specified, the default database applies.",
+           "x-added-at": "2.6.x",
+           "x-last-modified": "2.6.x",
+           "x-deprecated-since": null
+          },
+          "collectionName": {
+           "$ref": null,
+           "type": "string",
+           "description": "The name of the target collection.\nSetting this to a non-existing collection results in an error.",
+           "x-added-at": "2.6.x",
+           "x-last-modified": "2.6.x",
+           "x-deprecated-since": null
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/collections"
+   },
+   "/v2/vectordb/collections/get_load_state": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "description": "Response code.",
+            "type": "integer"
+           },
+           "data": {
+            "type": "object",
+            "description": "A LoadState object that indicates the load status and load progress of the specified collection.",
+            "properties": {
+             "loadState": {
+              "type": "string",
+              "description": "An object that indicates the load status of the specified collection."
+             },
+             "loadProgress": {
+              "type": "integer",
+              "description": "An integer that indicates the load progress in the percentage of the specified collection."
+             }
+            }
+           }
+          },
+          "description": "Response containing the load state of a Collection.",
+          "anyOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/collections"
+   },
+   "/v2/vectordb/collections/add_function": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "object",
+            "properties": {},
+            "description": "The response payload object. Its contents depend on the operation that returns it."
+           }
+          },
+          "description": "A generic response envelope returned by operations that carry no operation-specific result data. It still includes a `data` object.",
+          "anyOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/collections"
+   },
+   "/v2/vectordb/collections/alter_function": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "object",
+            "properties": {},
+            "description": "The response payload object. Its contents depend on the operation that returns it."
+           }
+          },
+          "description": "A generic response envelope returned by operations that carry no operation-specific result data. It still includes a `data` object.",
+          "anyOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/collections"
+   },
+   "/v2/vectordb/collections/drop_function": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "object",
+            "properties": {},
+            "description": "The response payload object. Its contents depend on the operation that returns it."
+           }
+          },
+          "description": "A generic response envelope returned by operations that carry no operation-specific result data. It still includes a `data` object.",
+          "anyOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/collections"
+   },
+   "/v2/vectordb/common/run_analyzer": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "The response code indicating whether the request succeeded."
+           },
+           "data": {
+            "type": "array",
+            "items": {
+             "type": "object",
+             "properties": {
+              "tokens": {
+               "type": "array",
+               "items": {
+                "type": "string",
+                "description": "One token produced by the analyzer."
+               },
+               "description": "The tokens the analyzer produced for the text."
+              }
+             },
+             "description": "An analysis result for one of the supplied texts."
+            },
+            "description": "The list of analysis results returned by the analyzer."
+           }
+          },
+          "description": "One possible shape of the analyze response, containing a `code` and a `data` payload.",
+          "anyOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/common"
+   },
+   "/v2/vectordb/jobs/external_collection/refresh": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "object",
+            "description": "Response payload carrying the new refresh job's identifier.",
+            "properties": {
+             "jobId": {
+              "type": "integer",
+              "format": "int64",
+              "description": "ID of the newly created refresh job. Use this value to query progress via the describe endpoint."
+             }
+            }
+           }
+          },
+          "description": "One of the alternative response bodies that may be returned for the refresh request; only one variant is present in a given response.",
+          "anyOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/jobs/external_collection"
+   },
+   "/v2/vectordb/jobs/external_collection/describe": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "object",
+            "description": "Response payload describing the refresh job.",
+            "properties": {
+             "jobId": {
+              "type": "integer",
+              "format": "int64",
+              "description": "ID of the refresh job."
+             },
+             "collectionName": {
+              "type": "string",
+              "description": "Name of the external collection associated with this refresh job."
+             },
+             "state": {
+              "type": "string",
+              "description": "Current state of the refresh job. A refresh job transitions from `RefreshInProgress` to `RefreshCompleted` or `RefreshFailed`.",
+              "enum": [
+               "RefreshPending",
+               "RefreshInProgress",
+               "RefreshCompleted",
+               "RefreshFailed"
+              ]
+             },
+             "progress": {
+              "type": "integer",
+              "description": "Refresh progress in percentage (0-100)."
+             },
+             "externalSource": {
+              "type": "string",
+              "description": "JSON-encoded source configuration this job is refreshing from. <include target=\"milvus\">An object url in an S3 bucket applies.</include><include target=\"zilliz\">An object url in a Zilliz Cloud volume applies.</include>"
+             },
+             "startTime": {
+              "type": "integer",
+              "format": "int64",
+              "description": "Unix timestamp at which the refresh job started."
+             },
+             "endTime": {
+              "type": "integer",
+              "format": "int64",
+              "description": "Unix timestamp at which the refresh job ended; `0` when the job is still running."
+             },
+             "reason": {
+              "type": "string",
+              "description": "Failure reason. Present only when `state` is `RefreshFailed`."
+             }
+            }
+           }
+          },
+          "description": "One of the alternative response bodies that may be returned when describing an external Collection refresh job; only one variant is present in a given response.",
+          "anyOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/jobs/external_collection"
+   },
+   "/v2/vectordb/jobs/external_collection/list": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "object",
+            "description": "Response payload that wraps the list of refresh jobs.",
+            "properties": {
+             "records": {
+              "type": "array",
+              "description": "List of refresh jobs in detail.",
+              "items": {
+               "type": "object",
+               "description": "A refresh job in detail.",
+               "properties": {
+                "jobId": {
+                 "type": "integer",
+                 "format": "int64",
+                 "description": "ID of the refresh job."
+                },
+                "collectionName": {
+                 "type": "string",
+                 "description": "Name of the external collection associated with this refresh job."
+                },
+                "state": {
+                 "type": "string",
+                 "description": "Current state of the refresh job. A refresh job transitions from `RefreshInProgress` to `RefreshCompleted` or `RefreshFailed`.",
+                 "enum": [
+                  "RefreshPending",
+                  "RefreshInProgress",
+                  "RefreshCompleted",
+                  "RefreshFailed"
+                 ]
+                },
+                "progress": {
+                 "type": "integer",
+                 "description": "Refresh progress in percentage (0-100)."
+                },
+                "externalSource": {
+                 "type": "string",
+                 "description": "JSON-encoded source configuration this job is refreshing from. <include target=\"milvus\">An object url in an S3 bucket applies.</include><include target=\"zilliz\">An object url in a Zilliz Cloud volume applies.</include>"
+                },
+                "startTime": {
+                 "type": "integer",
+                 "format": "int64",
+                 "description": "Unix timestamp at which the refresh job started."
+                },
+                "endTime": {
+                 "type": "integer",
+                 "format": "int64",
+                 "description": "Unix timestamp at which the refresh job ended; `0` when the job is still running."
+                },
+                "reason": {
+                 "type": "string",
+                 "description": "Failure reason. Present only when `state` is `RefreshFailed`."
+                }
+               }
+              }
+             }
+            }
+           }
+          },
+          "description": "One of the alternative response bodies that may be returned when listing external Collection refresh jobs; only one variant is present in a given response.",
+          "anyOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/jobs/external_collection"
+   },
+   "/v2/vectordb/collections/add_function_field": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "object",
+            "properties": {},
+            "description": "The response payload object. Its contents depend on the operation that returns it."
+           }
+          },
+          "description": "A generic response envelope returned by operations that carry no operation-specific result data. It still includes a `data` object.",
+          "oneOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/collections"
+   },
+   "/v2/vectordb/collections/drop_function_field": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "object",
+            "properties": {},
+            "description": "The response payload object. Its contents depend on the operation that returns it."
+           }
+          },
+          "description": "A generic response envelope returned by operations that carry no operation-specific result data. It still includes a `data` object.",
+          "oneOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/collections"
+   },
+   "/v2/vectordb/collections/fields/drop": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "object",
+            "properties": {},
+            "description": "The response payload object. Its contents depend on the operation that returns it."
+           }
+          },
+          "description": "A generic response envelope returned by operations that carry no operation-specific result data. It still includes a `data` object.",
+          "oneOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/collections/fields"
+   },
+   "/v2/vectordb/collections/struct_fields/add": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "object",
+            "properties": {},
+            "description": "The response payload object. Its contents depend on the operation that returns it."
+           }
+          },
+          "description": "A generic response envelope returned by operations that carry no operation-specific result data. It still includes a `data` object.",
+          "oneOf": null
+         }
+        }
+       }
+      }
+     },
+     "requestBody": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "properties": {
+          "schema": {
+           "properties": {
+            "typeParams": {
+             "properties": null
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/collections/struct_fields"
+   },
+   "/v2/vectordb/databases/create": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "object",
+            "description": "Response payload which is an empty object.",
+            "properties": {}
+           }
+          },
+          "description": "A response body returned by a successful database creation request.",
+          "oneOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/databases"
+   },
+   "/v2/vectordb/databases/list": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "array",
+            "items": {
+             "type": "string",
+             "description": "One entry in the list of databases."
+            },
+            "description": "A list of database names."
+           }
+          },
+          "description": "A response body returned by a successful database list request.",
+          "oneOf": null
+         }
+        }
+       }
+      }
+     },
+     "requestBody": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": false
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/databases"
+   },
+   "/v2/vectordb/databases/describe": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "object",
+            "description": "The details of the specified database.",
+            "properties": {
+             "dbName": {
+              "type": "string",
+              "description": "The name of the database."
+             },
+             "dbID": {
+              "type": "integer",
+              "description": "The ID of the database."
+             },
+             "properties": {
+              "type": "array",
+              "description": "The properties of the specified database in key-value pairs.",
+              "items": {
+               "type": "object",
+               "description": "A key-value pair representing a database property.",
+               "properties": {
+                "key": {
+                 "type": "string",
+                 "description": "The property name.",
+                 "enum": [
+                  "database.replica.number",
+                  "database.resource_groups",
+                  "database.diskQuota.mb",
+                  "database.max.collections",
+                  "database.force.deny.writing",
+                  "database.force.deny.reading",
+                  "database.force.deny.ddl",
+                  "database.force.deny.collectionDDL",
+                  "database.force.deny.partitionDDL",
+                  "database.force.deny.index",
+                  "database.force.deny.flush",
+                  "database.force.deny.compaction",
+                  "timezone",
+                  "cipher.enabled",
+                  "cipher.key"
+                 ]
+                },
+                "value": {
+                 "type": "string",
+                 "description": "The property value."
+                }
+               }
+              }
+             }
+            }
+           }
+          },
+          "description": "A response body returned by a successful database describe request.",
+          "oneOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/databases"
+   },
+   "/v2/vectordb/databases/alter": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "object",
+            "description": "An empty response."
+           }
+          },
+          "description": "A successful response payload for the database property alteration operation.",
+          "oneOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/databases"
+   },
+   "/v2/vectordb/databases/drop_properties": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "object",
+            "description": "An empty response."
+           }
+          },
+          "description": "A successful response payload for the database property deletion operation.",
+          "oneOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/databases"
+   },
+   "/v2/vectordb/databases/drop": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "object",
+            "description": "An empty response."
+           }
+          },
+          "description": "A successful response payload for the database deletion operation.",
+          "oneOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/databases"
+   },
+   "/v2/vectordb/databases/alter_properties": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "object",
+            "properties": {},
+            "description": "The response payload object returned by the operation."
+           }
+          },
+          "description": "An empty response body returned when an operation completes without additional data.",
+          "anyOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/databases"
+   },
+   "/v2/vectordb/indexes/create": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "description": "A success response",
+          "x-i18n-langs": [
+           "zh-CN"
+          ],
+          "type": "object",
+          "properties": {
+           "code": {
+            "description": "Response code.",
+            "type": "integer"
+           },
+           "data": {
+            "type": "object",
+            "properties": {},
+            "description": "Response payload which is an empty object."
+           }
+          },
+          "oneOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/indexes"
+   },
+   "/v2/vectordb/indexes/describe": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "description": "Response code.",
+            "type": "integer"
+           },
+           "data": {
+            "description": "Response payload containing the detailed descriptions of the indexes.",
+            "type": "array",
+            "items": {
+             "type": "object",
+             "properties": {
+              "indexName": {
+               "type": "string",
+               "description": "The name of the index."
+              },
+              "fieldName": {
+               "type": "string",
+               "description": "The name of the target field."
+              },
+              "indexType": {
+               "type": "string",
+               "description": "The type of this index."
+              },
+              "metricType": {
+               "type": "string",
+               "description": "The type of the similarity metric."
+              },
+              "mmap.enabled": {
+               "type": "string",
+               "description": "Whether memory mapping is enabled for this index."
+              },
+              "indexoffsetcache.enabled": {
+               "type": "string",
+               "description": "Whether to cache the index offset in memory."
+              },
+              "warmup": {
+               "type": "string",
+               "description": "Whether to load the index into memory when the index is created or updated.<ul><li><b>sync</b>: Warm up before a segment is considered loaded</li><li><b>async</b>: Warm up in background after load</li><li><b>disable</b>: Do not proactively warm up; load on demand</li></ul>",
+               "enum": [
+                "",
+                "sync",
+                "async",
+                "disable"
+               ]
+              },
+              "totalRows": {
+               "type": "integer",
+               "description": "The total number of entities/rows."
+              },
+              "pendingRows": {
+               "type": "integer",
+               "description": "The number of entities/rows that are waiting to be indexed."
+              },
+              "indexedRows": {
+               "type": "integer",
+               "description": "The total number of entities/rows that have been indexed."
+              },
+              "indexState": {
+               "description": "The status of the indexing progress.",
+               "type": "string"
+              },
+              "failReason": {
+               "type": "string",
+               "description": "The reason for the failure to build indexes."
+              },
+              "minIndexVersion": {
+               "type": "integer",
+               "description": "The minimum version of the index.",
+               "format": "int32"
+              },
+              "maxIndexVersion": {
+               "type": "integer",
+               "description": "The maximum version of the index.",
+               "format": "int32"
+              },
+              "indexParams": {
+               "type": "array",
+               "description": "The index parameters used to build the index in a list of key-value pairs.",
+               "items": {
+                "type": "object",
+                "properties": {
+                 "key": {
+                  "type": "string",
+                  "description": "The name of the index parameter."
+                 },
+                 "value": {
+                  "type": "string",
+                  "description": "The value of the index parameter."
+                 }
+                },
+                "description": "The parameters that apply to the index-building process of this index."
+               }
+              }
+             },
+             "description": "Detailed information about one index."
+            }
+           }
+          },
+          "description": "A success response.",
+          "oneOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/indexes"
+   },
+   "/v2/vectordb/indexes/alter_properties": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "object",
+            "properties": {},
+            "description": "The payload returned after the index properties are altered."
+           }
+          },
+          "description": "A response body variant returned for the alter index properties request.",
+          "oneOf": null
+         }
+        }
+       }
+      }
+     },
+     "requestBody": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "properties": {
+          "dbName": {
+           "$ref": null,
+           "type": "string",
+           "description": "The name of the database which the collection belongs to. Setting this to a non-existing database results in an error. If not specified, the default database applies.",
+           "x-added-at": "2.6.x",
+           "x-last-modified": "2.6.x",
+           "x-deprecated-since": null
+          },
+          "collectionName": {
+           "$ref": null,
+           "type": "string",
+           "description": "The name of the target collection.\nSetting this to a non-existing collection results in an error.",
+           "x-added-at": "2.6.x",
+           "x-last-modified": "2.6.x",
+           "x-deprecated-since": null
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/indexes"
+   },
+   "/v2/vectordb/indexes/drop_properties": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "object",
+            "properties": {},
+            "description": "The payload returned after the index properties are dropped."
+           }
+          },
+          "description": "A response body variant returned for the drop index properties request.",
+          "oneOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/indexes"
+   },
+   "/v2/vectordb/indexes/drop": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "description": "A success response",
+          "x-i18n-langs": [
+           "zh-CN"
+          ],
+          "type": "object",
+          "properties": {
+           "code": {
+            "description": "Response code.",
+            "type": "integer"
+           },
+           "data": {
+            "type": "object",
+            "properties": {},
+            "description": "Response payload which is an empty object."
+           }
+          },
+          "oneOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/indexes"
+   },
+   "/v2/vectordb/indexes/list": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "description": "Response code.",
+            "type": "integer"
+           },
+           "data": {
+            "type": "array",
+            "items": {
+             "type": "string",
+             "description": "An index name."
+            },
+            "description": "Response payload which is a list of indexes."
+           }
+          },
+          "description": "A success response.",
+          "oneOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/indexes"
+   },
+   "/v2/vectordb/partitions/list": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "description": "Response code.",
+            "type": "integer"
+           },
+           "data": {
+            "type": "array",
+            "items": {
+             "type": "string",
+             "description": "A partition name."
+            },
+            "description": "A list of partition names"
+           }
+          },
+          "description": "A response payload object that the operation may return.",
+          "anyOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/partitions"
+   },
+   "/v2/vectordb/partitions/create": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "description": "A success response",
+          "x-i18n-langs": [
+           "zh-CN"
+          ],
+          "type": "object",
+          "properties": {
+           "code": {
+            "description": "Response code.",
+            "type": "integer"
+           },
+           "data": {
+            "type": "object",
+            "properties": {},
+            "description": "Response payload which is an empty object."
+           }
+          },
+          "anyOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/partitions"
+   },
+   "/v2/vectordb/partitions/load": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "description": "A success response",
+          "x-i18n-langs": [
+           "zh-CN"
+          ],
+          "type": "object",
+          "properties": {
+           "code": {
+            "description": "Response code.",
+            "type": "integer"
+           },
+           "data": {
+            "type": "object",
+            "properties": {},
+            "description": "Response payload which is an empty object."
+           }
+          },
+          "anyOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/partitions"
+   },
+   "/v2/vectordb/partitions/release": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "description": "A success response",
+          "x-i18n-langs": [
+           "zh-CN"
+          ],
+          "type": "object",
+          "properties": {
+           "code": {
+            "description": "Response code.",
+            "type": "integer"
+           },
+           "data": {
+            "type": "object",
+            "properties": {},
+            "description": "Response payload which is an empty object."
+           }
+          },
+          "anyOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/partitions"
+   },
+   "/v2/vectordb/partitions/has": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "description": "Response code.",
+            "type": "integer"
+           },
+           "data": {
+            "type": "object",
+            "description": "Response payload which carries a boolean value.",
+            "properties": {
+             "has": {
+              "type": "boolean",
+              "description": "A boolean value indicates whether the specified partition exists."
+             }
+            }
+           }
+          },
+          "description": "A response payload form for the Partition existence check, reporting whether the requested Partition is present.",
+          "anyOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/partitions"
+   },
+   "/v2/vectordb/partitions/get_stats": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "description": "Response code.",
+            "type": "integer"
+           },
+           "data": {
+            "type": "object",
+            "description": "Statistics of the specified partition.",
+            "properties": {
+             "rowCount": {
+              "type": "integer",
+              "description": "The number of entities."
+             }
+            }
+           }
+          },
+          "description": "A response payload form carrying the statistics of the requested Partition.",
+          "anyOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/partitions"
+   },
+   "/v2/vectordb/partitions/drop": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "description": "A success response",
+          "x-i18n-langs": [
+           "zh-CN"
+          ],
+          "type": "object",
+          "properties": {
+           "code": {
+            "description": "Response code.",
+            "type": "integer"
+           },
+           "data": {
+            "type": "object",
+            "properties": {},
+            "description": "Response payload which is an empty object."
+           }
+          },
+          "anyOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/partitions"
+   },
+   "/v2/vectordb/roles/list": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "description": "Response code.",
+            "type": "integer"
+           },
+           "data": {
+            "type": "array",
+            "items": {
+             "type": "string",
+             "description": "A list of item objects."
+            },
+            "description": "Response payload which is a list of item objects."
+           }
+          },
+          "description": "One possible result of the role listing request, representing a single response variant returned by the operation.",
+          "oneOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/roles"
+   },
+   "/v2/vectordb/roles/describe": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "description": "A success response.",
+          "x-i18n-langs": [
+           "zh-CN"
+          ],
+          "type": "object",
+          "properties": {
+           "code": {
+            "description": "Response code.",
+            "type": "integer"
+           },
+           "data": {
+            "type": "array",
+            "items": {
+             "description": "A privilege item.",
+             "type": "object",
+             "properties": {
+              "object_type": {
+               "type": "string",
+               "description": "The type of the object to which the privilege belongs."
+              },
+              "privilege": {
+               "type": "string",
+               "description": "The privilege that is granted to the role."
+              },
+              "object_name": {
+               "type": "string",
+               "description": "The name of the object to which the role is granted the specified privilege."
+              },
+              "db_name": {
+               "type": "string",
+               "description": "The name of the database in which this operation has been executed."
+              },
+              "grantor": {
+               "type": "string",
+               "description": "The name of the user who granted a specific role to a user."
+              }
+             }
+            },
+            "description": "Response payload which is a list of privilege items."
+           },
+           "description": {
+            "type": "string",
+            "description": "The description of the role."
+           }
+          },
+          "oneOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/roles"
+   },
+   "/v2/vectordb/roles/create": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "description": "A success response",
+          "x-i18n-langs": [
+           "zh-CN"
+          ],
+          "type": "object",
+          "properties": {
+           "code": {
+            "description": "Response code.",
+            "type": "integer"
+           },
+           "data": {
+            "type": "object",
+            "properties": {},
+            "description": "Response payload which is an empty object."
+           }
+          },
+          "oneOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/roles"
+   },
+   "/v2/vectordb/roles/grant_privilege": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "description": "A success response",
+          "x-i18n-langs": [
+           "zh-CN"
+          ],
+          "type": "object",
+          "properties": {
+           "code": {
+            "description": "Response code.",
+            "type": "integer"
+           },
+           "data": {
+            "type": "object",
+            "properties": {},
+            "description": "Response payload which is an empty object."
+           }
+          },
+          "anyOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/roles"
+   },
+   "/v2/vectordb/roles/revoke_privilege": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "description": "A success response",
+          "x-i18n-langs": [
+           "zh-CN"
+          ],
+          "type": "object",
+          "properties": {
+           "code": {
+            "description": "Response code.",
+            "type": "integer"
+           },
+           "data": {
+            "type": "object",
+            "properties": {},
+            "description": "Response payload which is an empty object."
+           }
+          },
+          "oneOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/roles"
+   },
+   "/v2/vectordb/roles/drop": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "description": "A success response",
+          "x-i18n-langs": [
+           "zh-CN"
+          ],
+          "type": "object",
+          "properties": {
+           "code": {
+            "description": "Response code.",
+            "type": "integer"
+           },
+           "data": {
+            "type": "object",
+            "properties": {},
+            "description": "Response payload which is an empty object."
+           }
+          },
+          "oneOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/roles"
+   },
+   "/v2/vectordb/roles/grant_privilege_v2": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "object",
+            "properties": {},
+            "description": "Payload object of the response envelope. It holds the result content of the operation."
+           }
+          },
+          "description": "A generic response envelope used by operations that return no substantial payload.",
+          "anyOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/roles"
+   },
+   "/v2/vectordb/roles/revoke_privilege_v2": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "object",
+            "properties": {},
+            "description": "Payload object of the response envelope. It holds the result content of the operation."
+           }
+          },
+          "description": "A generic response envelope used by operations that return no substantial payload.",
+          "anyOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/roles"
+   },
+   "/v2/vectordb/roles/alter": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "description": "A success response",
+          "x-i18n-langs": [
+           "zh-CN"
+          ],
+          "type": "object",
+          "properties": {
+           "code": {
+            "description": "Response code.",
+            "type": "integer"
+           },
+           "data": {
+            "type": "object",
+            "properties": {},
+            "description": "Response payload which is an empty object."
+           }
+          },
+          "oneOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/roles"
+   },
+   "/v2/vectordb/resource_groups/create": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "description": "A success response",
+          "x-i18n-langs": [
+           "zh-CN"
+          ],
+          "type": "object",
+          "properties": {
+           "code": {
+            "description": "Response code.",
+            "type": "integer"
+           },
+           "data": {
+            "type": "object",
+            "properties": {},
+            "description": "Response payload which is an empty object."
+           }
+          },
+          "anyOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/resource_groups"
+   },
+   "/v2/vectordb/resource_groups/alter": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "description": "A success response",
+          "x-i18n-langs": [
+           "zh-CN"
+          ],
+          "type": "object",
+          "properties": {
+           "code": {
+            "description": "Response code.",
+            "type": "integer"
+           },
+           "data": {
+            "type": "object",
+            "properties": {},
+            "description": "Response payload which is an empty object."
+           }
+          },
+          "anyOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/resource_groups"
+   },
+   "/v2/vectordb/resource_groups/describe": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "description": "A success response",
+          "type": "object",
+          "properties": {
+           "code": {
+            "description": "Response code.",
+            "type": "integer"
+           },
+           "data": {
+            "type": "object",
+            "properties": {
+             "resource_groups": {
+              "type": "object",
+              "description": "The configurations of the resource group to update. You can include multiple resource groups in the request body with the name of each resource group as the key and its configuration as the value.",
+              "properties": {
+               "<resource_group_name>": {
+                "type": "object",
+                "description": "The updated configuration of the resource group specified by the key.",
+                "properties": {
+                 "requests": {
+                  "type": "object",
+                  "description": "The number of query nodes to allocate to the resource group.",
+                  "properties": {
+                   "node_num": {
+                    "type": "integer",
+                    "description": "The number of query nodes to allocate to the resource group."
+                   }
+                  }
+                 },
+                 "limits": {
+                  "type": "object",
+                  "description": "The maximum number of query nodes to allocate to the resource group.",
+                  "properties": {
+                   "node_num": {
+                    "type": "integer",
+                    "description": "The maximum number of query nodes to allocate to the resource group."
+                   }
+                  }
+                 },
+                 "transfer_from": {
+                  "type": "array",
+                  "description": "The list of source resource groups to transfer query nodes from.",
+                  "items": {
+                   "type": "object",
+                   "description": "A source resource group to transfer query nodes from.",
+                   "properties": {
+                    "resource_group": {
+                     "type": "string",
+                     "description": "The name of the source resource group to transfer query nodes from."
+                    }
+                   }
+                  }
+                 },
+                 "transfer_to": {
+                  "type": "array",
+                  "description": "The list of target resource groups to transfer query nodes to.",
+                  "items": {
+                   "type": "object",
+                   "description": "A target resource group to transfer query nodes to.",
+                   "properties": {
+                    "resource_group": {
+                     "type": "string",
+                     "description": "The name of the target resource group to transfer query nodes to."
+                    }
+                   }
+                  }
+                 }
+                }
+               }
+              }
+             }
+            },
+            "description": "The response payload containing the result of the request."
+           }
+          },
+          "oneOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/resource_groups"
+   },
+   "/v2/vectordb/resource_groups/list": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "description": "A success response",
+          "type": "object",
+          "properties": {
+           "code": {
+            "description": "Response code.",
+            "type": "integer"
+           },
+           "data": {
+            "type": "array",
+            "description": "The list of resource group names.",
+            "items": {
+             "type": "string",
+             "description": "The name of a resource group."
+            }
+           }
+          },
+          "oneOf": null
+         }
+        }
+       }
+      }
+     },
+     "requestBody": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": false
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/resource_groups"
+   },
+   "/v2/vectordb/resource_groups/drop": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "description": "A success response",
+          "x-i18n-langs": [
+           "zh-CN"
+          ],
+          "type": "object",
+          "properties": {
+           "code": {
+            "description": "Response code.",
+            "type": "integer"
+           },
+           "data": {
+            "type": "object",
+            "properties": {},
+            "description": "Response payload which is an empty object."
+           }
+          },
+          "oneOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/resource_groups"
+   },
+   "/v2/vectordb/resource_groups/transfer_replica": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "description": "A success response",
+          "x-i18n-langs": [
+           "zh-CN"
+          ],
+          "type": "object",
+          "properties": {
+           "code": {
+            "description": "Response code.",
+            "type": "integer"
+           },
+           "data": {
+            "type": "object",
+            "properties": {},
+            "description": "Response payload which is an empty object."
+           }
+          },
+          "oneOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/resource_groups"
+   },
+   "/v2/vectordb/jobs/import/create": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "object",
+            "description": "Response payload which carries the IDs of the created bulk-import jobs.",
+            "properties": {
+             "jobId": {
+              "type": "string",
+              "description": "ID of the created import job."
+             }
+            }
+           }
+          },
+          "description": "The successful response body returned when an import job is created.",
+          "anyOf": null
+         }
+        }
+       }
+      }
+     },
+     "requestBody": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "dbName": {
+           "type": "string",
+           "description": "The name of the database to which the collection belongs.\nSetting this to a non-existing database results in an error."
+          },
+          "collectionName": {
+           "type": "string",
+           "description": "The name of the target collection.\nSetting this to a non-existing collection results in an error."
+          },
+          "partitionName": {
+           "type": "string",
+           "description": "The name of the target partition.\nSetting this to a non-existing partition results in an error."
+          },
+          "files": {
+           "type": "array",
+           "items": {
+            "type": "array",
+            "items": {
+             "type": "string",
+             "description": "A list of file paths, relative to the root of your Milvus bucket on the MinIO instance shipped along with the Milvus instance."
+            },
+            "description": "A sub-list that contains a single JSON or Parquet file, or a set of NumPy files."
+           },
+           "description": "The files that contain the data to import. The files should reside within the Milvus bucket on the MinIO instance deployed along with your Milvus instance."
+          },
+          "options": {
+           "type": "object",
+           "additionalProperties": {
+            "type": "object",
+            "description": "Bulk-import options for this import job. The object carries the settings that apply to the import request."
+           },
+           "description": "Bulk-import options."
+          }
+         },
+         "description": "One supported form of the import job creation request. Every form must specify the target `collectionName`.",
+         "required": [
+          "collectionName",
+          "files"
+         ],
+         "oneOf": null
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/jobs/import"
+   },
+   "/v2/vectordb/jobs/import/list": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "object",
+            "description": "Response payload, which is a list of import jobs in detail.",
+            "properties": {
+             "records": {
+              "type": "array",
+              "description": "Import task records on the current page.",
+              "items": {
+               "type": "object",
+               "description": "Summary of a single import task.",
+               "properties": {
+                "collectionName": {
+                 "type": "string",
+                 "description": "Name of the target collection."
+                },
+                "jobId": {
+                 "type": "string",
+                 "description": "ID of the import job."
+                },
+                "state": {
+                 "type": "string",
+                 "description": "State of the import task.",
+                 "enum": [
+                  "Pending",
+                  "Importing",
+                  "Completed",
+                  "Failed",
+                  "Cancel",
+                  "Scheduler"
+                 ]
+                }
+               }
+              }
+             },
+             "count": {
+              "type": "integer",
+              "format": "int32",
+              "description": "Total number of import tasks."
+             },
+             "currentPage": {
+              "type": "integer",
+              "format": "int32",
+              "description": "Current page number."
+             },
+             "pageSize": {
+              "type": "integer",
+              "format": "int32",
+              "description": "Number of records per page."
+             }
+            }
+           }
+          },
+          "description": "The successful response body for the import job listing request.",
+          "anyOf": null
+         }
+        }
+       }
+      }
+     },
+     "requestBody": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "dbName": {
+           "type": "string",
+           "description": "Name of the database to which the import job belongs."
+          },
+          "collectionName": {
+           "type": "string",
+           "description": "The name of the Collection to which the import job listing request applies."
+          }
+         },
+         "description": "The request body for listing import jobs; `clusterId` is required when the request targets a cluster.",
+         "oneOf": null
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/jobs/import"
+   },
+   "/v2/vectordb/jobs/import/get_progress": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "object",
+            "description": "Response payload which contains the progress of the specified bulk-import job in detail.",
+            "properties": {
+             "jobId": {
+              "type": "string",
+              "description": "The ID of this bulk-import job."
+             },
+             "collectionName": {
+              "type": "string",
+              "description": "The name of the target collection of this bulk-import job."
+             },
+             "fileName": {
+              "type": "string",
+              "description": "Name of the imported file."
+             },
+             "fileSize": {
+              "type": "integer",
+              "format": "int64",
+              "description": "The uploaded file size in bytes."
+             },
+             "state": {
+              "type": "string",
+              "description": "The state of this bulk-import job.",
+              "enum": [
+               "Pending",
+               "Importing",
+               "Completed",
+               "Failed",
+               "Cancel",
+               "Scheduler"
+              ]
+             },
+             "progress": {
+              "type": "integer",
+              "format": "int32",
+              "description": "The progress in percentage of the current bulk-import job."
+             },
+             "completeTime": {
+              "type": "string",
+              "description": "The timestamp indicating when the bulk-import job is complete."
+             },
+             "reason": {
+              "type": "string",
+              "description": "The reason for the failure to bulk import data. The field value stays empty if this job succeeds."
+             },
+             "totalRows": {
+              "type": "integer",
+              "format": "int64",
+              "description": "The number of rows in the specified collection."
+             },
+             "details": {
+              "type": "array",
+              "description": "Statistics on data import oriented to data files.",
+              "items": {
+               "type": "object",
+               "description": "Statistics on data import from a file.",
+               "properties": {
+                "fileName": {
+                 "type": "string",
+                 "description": "The name of a data file."
+                },
+                "fileSize": {
+                 "type": "integer",
+                 "format": "int64",
+                 "description": "The size of the data file."
+                },
+                "state": {
+                 "type": "string",
+                 "description": "The processing state of the data file.",
+                 "enum": [
+                  "Pending",
+                  "Importing",
+                  "Completed",
+                  "Failed",
+                  "Cancel",
+                  "Scheduler"
+                 ]
+                },
+                "progress": {
+                 "type": "integer",
+                 "format": "int32",
+                 "description": "The progress in percentage."
+                },
+                "completeTime": {
+                 "type": "string",
+                 "description": "The timestamp at which the file is processed."
+                },
+                "reason": {
+                 "type": "string",
+                 "description": "The reason for the failure to bulk import data. This field stays empty if this job succeeds."
+                },
+                "totalRows": {
+                 "type": "integer",
+                 "format": "int64",
+                 "description": "The number of rows in the specified collection upon the import from this file is complete."
+                }
+               }
+              }
+             }
+            }
+           }
+          },
+          "description": "Response object containing the progress of the import job.",
+          "anyOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/jobs/import"
+   },
+   "/v2/vectordb/jobs/import/describe": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "object",
+            "description": "Response payload which contains the progress of the specified bulk-import job in detail.",
+            "properties": {
+             "jobId": {
+              "type": "string",
+              "description": "The ID of this bulk-import job."
+             },
+             "collectionName": {
+              "type": "string",
+              "description": "The name of the target collection of this bulk-import job."
+             },
+             "fileName": {
+              "type": "string",
+              "description": "Name of the imported file."
+             },
+             "fileSize": {
+              "type": "integer",
+              "format": "int64",
+              "description": "The uploaded file size in bytes."
+             },
+             "state": {
+              "type": "string",
+              "description": "The state of this bulk-import job.",
+              "enum": [
+               "Pending",
+               "Importing",
+               "Completed",
+               "Failed",
+               "Cancel",
+               "Scheduler"
+              ]
+             },
+             "progress": {
+              "type": "integer",
+              "format": "int32",
+              "description": "The progress in percentage of the current bulk-import job."
+             },
+             "completeTime": {
+              "type": "string",
+              "description": "The timestamp indicating when the bulk-import job is complete."
+             },
+             "reason": {
+              "type": "string",
+              "description": "The reason for the failure to bulk import data. The field value stays empty if this job succeeds."
+             },
+             "totalRows": {
+              "type": "integer",
+              "format": "int64",
+              "description": "The number of rows in the specified collection."
+             },
+             "details": {
+              "type": "array",
+              "description": "Statistics on data import oriented to data files.",
+              "items": {
+               "type": "object",
+               "description": "Statistics on data import from a file.",
+               "properties": {
+                "fileName": {
+                 "type": "string",
+                 "description": "The name of a data file."
+                },
+                "fileSize": {
+                 "type": "integer",
+                 "format": "int64",
+                 "description": "The size of the data file."
+                },
+                "state": {
+                 "type": "string",
+                 "description": "The processing state of the data file.",
+                 "enum": [
+                  "Pending",
+                  "Importing",
+                  "Completed",
+                  "Failed",
+                  "Cancel",
+                  "Scheduler"
+                 ]
+                },
+                "progress": {
+                 "type": "integer",
+                 "format": "int32",
+                 "description": "The progress in percentage."
+                },
+                "completeTime": {
+                 "type": "string",
+                 "description": "The timestamp at which the file is processed."
+                },
+                "reason": {
+                 "type": "string",
+                 "description": "The reason for the failure to bulk import data. This field stays empty if this job succeeds."
+                },
+                "totalRows": {
+                 "type": "integer",
+                 "format": "int64",
+                 "description": "The number of rows in the specified collection upon the import from this file is complete."
+                }
+               }
+              }
+             }
+            }
+           }
+          },
+          "description": "Response object containing the description of the import job.",
+          "anyOf": null
+         }
+        }
+       }
+      }
+     },
+     "requestBody": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "jobId": {
+           "type": "string",
+           "description": "The ID of the bulk-import job of your interest. \nThe [Create Import Jobs](/reference/restful/create-import-jobs-v2) operation usually returns a job ID. You can also call [List Import Jobs](/reference/restful/list-import-jobs-v2) to get the IDs of all bulk-import jobs related to the specific cluster."
+          }
+         },
+         "required": [
+          "jobId"
+         ],
+         "description": "The request requires `jobId`; it may be combined with `clusterId`, combined with both `projectId` and `regionId`, or supplied alone.",
+         "oneOf": null
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/jobs/import"
+   },
+   "/v2/vectordb/jobs/import/abort": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "object",
+            "properties": {},
+            "description": "An empty result object."
+           }
+          },
+          "required": [
+           "code",
+           "data"
+          ],
+          "description": "Response object that carries `code` alongside either `data` or `message`.",
+          "oneOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/jobs/import"
+   },
+   "/v2/vectordb/jobs/import/commit": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "object",
+            "properties": {},
+            "description": "An empty result object."
+           }
+          },
+          "required": [
+           "code",
+           "data"
+          ],
+          "description": "A response payload for the import job commit operation; it includes `code` together with `data` or `message`.",
+          "oneOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/jobs/import"
+   },
+   "/v2/vectordb/aliases/list": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "description": "Response code.",
+            "type": "integer"
+           },
+           "data": {
+            "type": "array",
+            "items": {
+             "type": "string",
+             "description": "A list of item objects."
+            },
+            "description": "Response payload which is a list of item objects."
+           }
+          },
+          "description": "A response payload returned by the alias list operation.",
+          "anyOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/aliases"
+   },
+   "/v2/vectordb/aliases/describe": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "description": "Response code.",
+            "type": "integer"
+           },
+           "data": {
+            "type": "object",
+            "description": "Response payload which carries the detailed description of an alias.",
+            "properties": {
+             "dbName": {
+              "type": "string",
+              "description": "The name of the database to which the collection belongs."
+             },
+             "collectionName": {
+              "type": "string",
+              "description": "the name of the collection to which an alias belongs."
+             },
+             "aliasName": {
+              "type": "string",
+              "description": "The name of the alias."
+             }
+            }
+           }
+          },
+          "description": "A response payload returned by the alias describe operation.",
+          "anyOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/aliases"
+   },
+   "/v2/vectordb/aliases/alter": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "description": "A success response",
+          "x-i18n-langs": [
+           "zh-CN"
+          ],
+          "type": "object",
+          "properties": {
+           "code": {
+            "description": "Response code.",
+            "type": "integer"
+           },
+           "data": {
+            "type": "object",
+            "properties": {},
+            "description": "Response payload which is an empty object."
+           }
+          },
+          "anyOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/aliases"
+   },
+   "/v2/vectordb/aliases/drop": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "description": "A success response",
+          "x-i18n-langs": [
+           "zh-CN"
+          ],
+          "type": "object",
+          "properties": {
+           "code": {
+            "description": "Response code.",
+            "type": "integer"
+           },
+           "data": {
+            "type": "object",
+            "properties": {},
+            "description": "Response payload which is an empty object."
+           }
+          },
+          "anyOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/aliases"
+   },
+   "/v2/vectordb/aliases/create": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "description": "A success response",
+          "x-i18n-langs": [
+           "zh-CN"
+          ],
+          "type": "object",
+          "properties": {
+           "code": {
+            "description": "Response code.",
+            "type": "integer"
+           },
+           "data": {
+            "type": "object",
+            "properties": {},
+            "description": "Response payload which is an empty object."
+           }
+          },
+          "anyOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/aliases"
+   },
+   "/v2/vectordb/users/create": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "description": "A success response",
+          "x-i18n-langs": [
+           "zh-CN"
+          ],
+          "type": "object",
+          "properties": {
+           "code": {
+            "description": "Response code.",
+            "type": "integer"
+           },
+           "data": {
+            "type": "object",
+            "properties": {},
+            "description": "Response payload which is an empty object."
+           }
+          },
+          "oneOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/users"
+   },
+   "/v2/vectordb/users/describe": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "description": "Response code.",
+            "type": "integer"
+           },
+           "data": {
+            "type": "array",
+            "items": {
+             "type": "string",
+             "description": "The name of a role assigned to the specified user."
+            },
+            "description": "Response payload which is a list of roles already assigned to the user."
+           },
+           "description": {
+            "type": "string",
+            "description": "The description of the user."
+           }
+          },
+          "description": "A success response.",
+          "oneOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/users"
+   },
+   "/v2/vectordb/users/list": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "description": "Response code.",
+            "type": "integer"
+           },
+           "data": {
+            "type": "array",
+            "items": {
+             "type": "string",
+             "description": "A username."
+            },
+            "description": "Response payload which is a list of usernames."
+           }
+          },
+          "description": "A success response.",
+          "oneOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/users"
+   },
+   "/v2/vectordb/users/drop": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "description": "A success response",
+          "x-i18n-langs": [
+           "zh-CN"
+          ],
+          "type": "object",
+          "properties": {
+           "code": {
+            "description": "Response code.",
+            "type": "integer"
+           },
+           "data": {
+            "type": "object",
+            "properties": {},
+            "description": "Response payload which is an empty object."
+           }
+          },
+          "oneOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/users"
+   },
+   "/v2/vectordb/users/update_password": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "description": "A success response",
+          "x-i18n-langs": [
+           "zh-CN"
+          ],
+          "type": "object",
+          "properties": {
+           "code": {
+            "description": "Response code.",
+            "type": "integer"
+           },
+           "data": {
+            "type": "object",
+            "properties": {},
+            "description": "Response payload which is an empty object."
+           }
+          },
+          "oneOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/users"
+   },
+   "/v2/vectordb/users/grant_role": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "description": "A success response",
+          "x-i18n-langs": [
+           "zh-CN"
+          ],
+          "type": "object",
+          "properties": {
+           "code": {
+            "description": "Response code.",
+            "type": "integer"
+           },
+           "data": {
+            "type": "object",
+            "properties": {},
+            "description": "Response payload which is an empty object."
+           }
+          },
+          "oneOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/users"
+   },
+   "/v2/vectordb/users/revoke_role": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "description": "A success response",
+          "x-i18n-langs": [
+           "zh-CN"
+          ],
+          "type": "object",
+          "properties": {
+           "code": {
+            "description": "Response code.",
+            "type": "integer"
+           },
+           "data": {
+            "type": "object",
+            "properties": {},
+            "description": "Response payload which is an empty object."
+           }
+          },
+          "oneOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/users"
+   },
+   "/v2/vectordb/privilege_groups/create": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "object",
+            "properties": {},
+            "description": "A generic response payload object included in the response."
+           }
+          },
+          "description": "A generic empty response object used when an operation returns no operation-specific payload.",
+          "anyOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/privilege_groups"
+   },
+   "/v2/vectordb/privilege_groups/drop": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "object",
+            "properties": {},
+            "description": "A generic response payload object included in the response."
+           }
+          },
+          "description": "A generic empty response object used when an operation returns no operation-specific payload.",
+          "anyOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/privilege_groups"
+   },
+   "/v2/vectordb/privilege_groups/list": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "The response code indicating whether the request succeeded."
+           },
+           "data": {
+            "type": "object",
+            "properties": {
+             "privilegeGroups": {
+              "type": "array",
+              "items": {
+               "type": "object",
+               "properties": {
+                "privilegeGroupName": {
+                 "type": "string",
+                 "description": "The name of the privilege group."
+                },
+                "privileges": {
+                 "type": "string",
+                 "description": "The privileges included in the privilege group, joined by commas."
+                }
+               },
+               "description": "One privilege group entry in the response payload."
+              },
+              "description": "The privilege groups returned by the request."
+             }
+            },
+            "description": "The response payload, which holds the privilege groups returned by the request."
+           }
+          },
+          "description": "One possible response shape returned on success, carrying the `code` and `data` fields.",
+          "anyOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/privilege_groups"
+   },
+   "/v2/vectordb/privilege_groups/add_privileges_to_group": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "object",
+            "properties": {},
+            "description": "A generic response payload object included in the response."
+           }
+          },
+          "description": "A generic empty response object used when an operation returns no operation-specific payload.",
+          "anyOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/privilege_groups"
+   },
+   "/v2/vectordb/privilege_groups/remove_privileges_from_group": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "object",
+            "properties": {},
+            "description": "A generic response payload object included in the response."
+           }
+          },
+          "description": "A generic empty response object used when an operation returns no operation-specific payload.",
+          "anyOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/privilege_groups"
+   },
+   "/v2/vectordb/file_resources/add": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "object",
+            "properties": {},
+            "description": "An empty result object."
+           }
+          },
+          "description": "A successful empty response.",
+          "oneOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/file_resources"
+   },
+   "/v2/vectordb/file_resources/list": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "array",
+            "items": {
+             "type": "object",
+             "properties": {
+              "id": {
+               "type": "integer",
+               "format": "int64",
+               "description": "The unique identifier of the file resource."
+              },
+              "name": {
+               "type": "string",
+               "description": "The unique name of the file resource."
+              },
+              "path": {
+               "type": "string",
+               "description": "The object path recorded for the file resource in the bucket used by Milvus persistent storage. The path includes the `minio.rootPath` prefix configured in the Milvus configuration file (typically `milvus.yaml`), if any. For details, refer to [Manage File Resources](https://milvus.io/docs/manage-file-resources.md#Manage-File-Resources)."
+              }
+             },
+             "required": [
+              "id",
+              "name",
+              "path"
+             ],
+             "description": "A registered file resource."
+            },
+            "description": "The registered file resources."
+           }
+          },
+          "required": [
+           "code",
+           "data"
+          ],
+          "description": "A successful response containing the registered file resources.",
+          "oneOf": null
+         }
+        }
+       }
+      }
+     },
+     "requestBody": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": false
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/file_resources"
+   },
+   "/v2/vectordb/file_resources/remove": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "object",
+            "properties": {},
+            "description": "An empty result object."
+           }
+          },
+          "description": "A successful empty response.",
+          "oneOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/file_resources"
+   },
+   "/v2/vectordb/jobs/snapshot/describe": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "object",
+            "properties": {
+             "jobId": {
+              "type": "integer",
+              "format": "int64",
+              "description": "The unique identifier of the restore job."
+             },
+             "snapshotName": {
+              "type": "string",
+              "description": "The name of the snapshot being restored."
+             },
+             "dbName": {
+              "type": "string",
+              "description": "The target database name."
+             },
+             "collectionName": {
+              "type": "string",
+              "description": "The target collection name."
+             },
+             "state": {
+              "type": "string",
+              "description": "The current state of the restore job."
+             },
+             "progress": {
+              "type": "integer",
+              "description": "The progress of the restore job as a percentage."
+             },
+             "reason": {
+              "type": "string",
+              "description": "The failure reason when the restore job fails."
+             },
+             "startTime": {
+              "type": "string",
+              "description": "The timestamp when the restore job started."
+             },
+             "timeCost": {
+              "type": "integer",
+              "format": "int64",
+              "description": "The elapsed time of the restore job in milliseconds."
+             }
+            },
+            "required": [
+             "jobId",
+             "snapshotName",
+             "dbName",
+             "collectionName",
+             "state",
+             "progress"
+            ],
+            "description": "Detailed information about a restore snapshot job."
+           }
+          },
+          "required": [
+           "code",
+           "data"
+          ],
+          "description": "A response envelope containing either `code` and `data` for a successful snapshot job description, or `code` and `message` for an error response.",
+          "oneOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/jobs/snapshot"
+   },
+   "/v2/vectordb/jobs/snapshot/export": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "object",
+            "properties": {
+             "snapshotMetadataURI": {
+              "type": "string",
+              "description": "The object-storage URI of the exported snapshot metadata."
+             }
+            },
+            "required": [
+             "snapshotMetadataURI"
+            ],
+            "description": "Response payload containing `snapshotMetadataURI`, the URI of the exported snapshot metadata."
+           }
+          },
+          "required": [
+           "code",
+           "data"
+          ],
+          "description": "A response envelope containing either `code` and `data` for a successful snapshot export, or `code` and `message` for an error response.",
+          "oneOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/jobs/snapshot"
+   },
+   "/v2/vectordb/jobs/snapshot/list": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "object",
+            "properties": {
+             "records": {
+              "type": "array",
+              "items": {
+               "type": "object",
+               "properties": {
+                "jobId": {
+                 "type": "integer",
+                 "format": "int64",
+                 "description": "The unique identifier of the restore job."
+                },
+                "snapshotName": {
+                 "type": "string",
+                 "description": "The name of the snapshot being restored."
+                },
+                "dbName": {
+                 "type": "string",
+                 "description": "The target database name."
+                },
+                "collectionName": {
+                 "type": "string",
+                 "description": "The target collection name."
+                },
+                "state": {
+                 "type": "string",
+                 "description": "The current state of the restore job."
+                },
+                "progress": {
+                 "type": "integer",
+                 "description": "The progress of the restore job as a percentage."
+                },
+                "reason": {
+                 "type": "string",
+                 "description": "The failure reason when the restore job fails."
+                },
+                "startTime": {
+                 "type": "string",
+                 "description": "The timestamp when the restore job started."
+                },
+                "timeCost": {
+                 "type": "integer",
+                 "format": "int64",
+                 "description": "The elapsed time of the restore job in milliseconds."
+                }
+               },
+               "required": [
+                "jobId",
+                "snapshotName",
+                "dbName",
+                "collectionName",
+                "state",
+                "progress"
+               ],
+               "description": "Detailed information about a restore snapshot job."
+              },
+              "description": "The restore snapshot jobs matching the request filters."
+             }
+            },
+            "required": [
+             "records"
+            ],
+            "description": "The response payload containing the snapshot job `records` returned by the list operation."
+           }
+          },
+          "required": [
+           "code",
+           "data"
+          ],
+          "description": "The response body for listing snapshot jobs, including a `code` and either a `data` payload or a `message`.",
+          "oneOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/jobs/snapshot"
+   },
+   "/v2/vectordb/jobs/snapshot/restore_external": {
+    "post": {
+     "x-refused-success": true,
+     "responses": {
+      "200": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "integer",
+            "description": "Response code."
+           },
+           "data": {
+            "type": "object",
+            "properties": {
+             "jobId": {
+              "type": "integer",
+              "format": "int64",
+              "description": "The unique identifier of the created restore job."
+             }
+            },
+            "required": [
+             "jobId"
+            ],
+            "description": "The response payload containing the `jobId` of the external snapshot restore job."
+           }
+          },
+          "required": [
+           "code",
+           "data"
+          ],
+          "description": "The response body for an external snapshot restore request, including a `code` and either a `data` payload or a `message`.",
+          "oneOf": null
+         }
+        }
+       }
+      }
+     }
+    },
+    "x-place": "/v2/vectordb/jobs/snapshot"
+   }
+  },
+  "components": {
+   "schemas": {
+    "DropCollectionPropertiesRequest": {
+     "properties": {
+      "dbName": {
+       "$ref": null,
+       "type": "string",
+       "description": "The name of the database which the collection belongs to. Setting this to a non-existing database results in an error. If not specified, the default database applies.",
+       "x-added-at": "2.6.x",
+       "x-last-modified": "2.6.x",
+       "x-deprecated-since": null
+      },
+      "collectionName": {
+       "$ref": null,
+       "type": "string",
+       "description": "The name of the target collection.\nSetting this to a non-existing collection results in an error.",
+       "x-added-at": "2.6.x",
+       "x-last-modified": "2.6.x",
+       "x-deprecated-since": null
+      }
+     }
+    },
+    "DescribeCollectionSuccessResponse": {
+     "properties": {
+      "data": {
+       "properties": {
+        "consistencyLevel": {
+         "enum": [
+          "Strong",
+          "Bounded",
+          "Session",
+          "Eventually"
+         ]
+        }
+       }
+      }
+     }
+    },
+    "QuickSetupCollection": {
+     "properties": {
+      "consistencyLevel": {
+       "enum": [
+        "Strong",
+        "Eventually",
+        "Session",
+        "Bounded"
+       ]
+      }
+     }
+    },
+    "QuickCollectionParams": {
+     "properties": {
+      "consistencyLevel": {
+       "enum": [
+        "Strong",
+        "Eventually",
+        "Session",
+        "Bounded"
+       ]
+      }
+     }
+    },
+    "CustomCollectionSchema": {
+     "properties": {
+      "autoID": {
+       "$ref": null,
+       "type": "boolean",
+       "description": "Whether allows the primary field to automatically increment. Setting this to True makes the primary field automatically increment. In this case, the primary field should not be included in the data to insert to avoid errors. Set this parameter in the field with is_primary set to True.",
+       "x-added-at": "2.6.x",
+       "x-last-modified": "2.6.x",
+       "x-deprecated-since": null
+      },
+      "enableDynamicField": {
+       "$ref": null,
+       "type": "boolean",
+       "description": "Whether allows to use the reserved __$meta__ field to hold non-schema-defined fields in key-value pairs.",
+       "x-added-at": "2.6.x",
+       "x-last-modified": "2.6.x",
+       "x-deprecated-since": null
+      },
+      "functions": {
+       "$ref": null,
+       "type": "array",
+       "description": "A list of functions.",
+       "items": {
+        "$ref": "#/components/schemas/FunctionSchema"
+       },
+       "x-added-at": "2.6.x",
+       "x-last-modified": "2.6.x",
+       "x-deprecated-since": null
+      },
+      "structFields": {
+       "$ref": null,
+       "type": "array",
+       "description": "A list of struct array fields.",
+       "items": {
+        "$ref": "#/components/schemas/StructArrayFieldSchema"
+       },
+       "x-added-at": "2.6.x",
+       "x-last-modified": "2.6.x",
+       "x-deprecated-since": null
+      }
+     }
+    },
+    "CustomSetupCollection": {
+     "properties": {
+      "consistencyLevel": {
+       "enum": [
+        "Strong",
+        "Eventually",
+        "Session",
+        "Bounded"
+       ]
+      }
+     }
+    },
+    "ExternalSetupCollection": {
+     "properties": {
+      "consistencyLevel": {
+       "enum": [
+        "Strong",
+        "Eventually",
+        "Session",
+        "Bounded"
+       ]
+      }
+     }
+    },
+    "CustomCollectionParams": {
+     "properties": {
+      "consistencyLevel": {
+       "enum": [
+        "Strong",
+        "Eventually",
+        "Session",
+        "Bounded"
+       ]
+      }
+     }
+    },
+    "AlterCollectionPropertiesRequest": {
+     "properties": {
+      "dbName": {
+       "$ref": null,
+       "type": "string",
+       "description": "The name of the database which the collection belongs to. Setting this to a non-existing database results in an error. If not specified, the default database applies.",
+       "x-added-at": "2.6.x",
+       "x-last-modified": "2.6.x",
+       "x-deprecated-since": null
+      },
+      "collectionName": {
+       "$ref": null,
+       "type": "string",
+       "description": "The name of the target collection.\nSetting this to a non-existing collection results in an error.",
+       "x-added-at": "2.6.x",
+       "x-last-modified": "2.6.x",
+       "x-deprecated-since": null
+      }
+     }
+    },
+    "AddCollectionFieldRequest": {
+     "properties": {
+      "dbName": {
+       "$ref": null,
+       "type": "string",
+       "description": "The name of the database which the collection belongs to. Setting this to a non-existing database results in an error. If not specified, the default database applies.",
+       "x-added-at": "2.6.x",
+       "x-last-modified": "2.6.x",
+       "x-deprecated-since": null
+      },
+      "collectionName": {
+       "$ref": null,
+       "type": "string",
+       "description": "The name of the target collection.\nSetting this to a non-existing collection results in an error.",
+       "x-added-at": "2.6.x",
+       "x-last-modified": "2.6.x",
+       "x-deprecated-since": null
+      }
+     }
+    },
+    "AlterFieldPropertiesRequest": {
+     "properties": {
+      "dbName": {
+       "$ref": null,
+       "type": "string",
+       "description": "The name of the database which the collection belongs to. Setting this to a non-existing database results in an error. If not specified, the default database applies.",
+       "x-added-at": "2.6.x",
+       "x-last-modified": "2.6.x",
+       "x-deprecated-since": null
+      },
+      "collectionName": {
+       "$ref": null,
+       "type": "string",
+       "description": "The name of the target collection.\nSetting this to a non-existing collection results in an error.",
+       "x-added-at": "2.6.x",
+       "x-last-modified": "2.6.x",
+       "x-deprecated-since": null
+      }
+     }
+    },
+    "CollectionLoadStateRequest": {
+     "properties": {
+      "dbName": {
+       "$ref": null,
+       "type": "string",
+       "description": "The name of the database which the collection belongs to. Setting this to a non-existing database results in an error. If not specified, the default database applies.",
+       "x-added-at": "2.6.x",
+       "x-last-modified": "2.6.x",
+       "x-deprecated-since": null
+      },
+      "collectionName": {
+       "$ref": null,
+       "type": "string",
+       "description": "The name of the target collection.\nSetting this to a non-existing collection results in an error.",
+       "x-added-at": "2.6.x",
+       "x-last-modified": "2.6.x",
+       "x-deprecated-since": null
+      }
+     }
+    },
+    "RenameCollectionRequest": {
+     "properties": {
+      "dbName": {
+       "$ref": null,
+       "type": "string",
+       "description": "The name of the database which the collection belongs to. Setting this to a non-existing database results in an error. If not specified, the default database applies.",
+       "x-added-at": "2.6.x",
+       "x-last-modified": "2.6.x",
+       "x-deprecated-since": null
+      },
+      "collectionName": {
+       "$ref": null,
+       "type": "string",
+       "description": "The name of the target collection.\nSetting this to a non-existing collection results in an error.",
+       "x-added-at": "2.6.x",
+       "x-last-modified": "2.6.x",
+       "x-deprecated-since": null
+      }
+     }
+    }
+   }
+  }
+ }
+}
