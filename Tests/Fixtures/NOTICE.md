@@ -3,11 +3,12 @@
 The files `02-collection-operations.json` to `14-privilege-group-operations-v2.json`, `37-file-resource-operations-v2.json`
 and `38-snapshot-operations-v2.json` in this folder are Milvus's description of its REST API, copied from
 https://github.com/milvus-io/web-content at commit `d6f79ec9e5d953477605f20f1667cf9ab176469f` (committed 25 December
-2026), where they stand in `scripts/apifox-docs/meta/openapi`. They were copied on 27 December 2026. That repository is
+2026), where they stand in `scripts/apifox-docs/meta/openapi`. They were first copied on 27 December 2026. The weekly update (`.github/workflows/update.yml`)
+copies them again, by the addresses in `source.json`; a file Milvus adds is not taken by itself. That repository is
 licensed under the Apache License 2.0, the text of which is in `LICENSE`, unchanged from that commit; the repository has
 no notice file, and the files state nothing else.
 
-The files were not changed: they are byte-identical to those at that commit. They are newer than
+The files were not changed by us. They are newer than
 `API_Reference/milvus-restful/v2.4.x/openapi.json` of the same repository, which holds 45 operations. The other files of
 that folder describe the cloud service of Zilliz, not Milvus, and were not taken.
 

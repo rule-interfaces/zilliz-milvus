@@ -1,0 +1,67 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/milvus-io/web-content/master/scripts/apifox-docs/meta/openapi/02-collection-operations.json",
+    "file": "Tests/Fixtures/02-collection-operations.json"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/milvus-io/web-content/master/scripts/apifox-docs/meta/openapi/03-vector-operations.json",
+    "file": "Tests/Fixtures/03-vector-operations.json"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/milvus-io/web-content/master/scripts/apifox-docs/meta/openapi/04-vector-operations-v2.json",
+    "file": "Tests/Fixtures/04-vector-operations-v2.json"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/milvus-io/web-content/master/scripts/apifox-docs/meta/openapi/05-collection-operations-v2.json",
+    "file": "Tests/Fixtures/05-collection-operations-v2.json"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/milvus-io/web-content/master/scripts/apifox-docs/meta/openapi/06-database-operations-v2.json",
+    "file": "Tests/Fixtures/06-database-operations-v2.json"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/milvus-io/web-content/master/scripts/apifox-docs/meta/openapi/07-index-operations-v2.json",
+    "file": "Tests/Fixtures/07-index-operations-v2.json"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/milvus-io/web-content/master/scripts/apifox-docs/meta/openapi/08-partition-operations-v2.json",
+    "file": "Tests/Fixtures/08-partition-operations-v2.json"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/milvus-io/web-content/master/scripts/apifox-docs/meta/openapi/09-role-operations-v2.json",
+    "file": "Tests/Fixtures/09-role-operations-v2.json"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/milvus-io/web-content/master/scripts/apifox-docs/meta/openapi/10-resource-group-v2.json",
+    "file": "Tests/Fixtures/10-resource-group-v2.json"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/milvus-io/web-content/master/scripts/apifox-docs/meta/openapi/11-import-operations-v2.json",
+    "file": "Tests/Fixtures/11-import-operations-v2.json"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/milvus-io/web-content/master/scripts/apifox-docs/meta/openapi/12-alias-operations-v2.json",
+    "file": "Tests/Fixtures/12-alias-operations-v2.json"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/milvus-io/web-content/master/scripts/apifox-docs/meta/openapi/13-user-operations-v2.json",
+    "file": "Tests/Fixtures/13-user-operations-v2.json"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/milvus-io/web-content/master/scripts/apifox-docs/meta/openapi/14-privilege-group-operations-v2.json",
+    "file": "Tests/Fixtures/14-privilege-group-operations-v2.json"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/milvus-io/web-content/master/scripts/apifox-docs/meta/openapi/37-file-resource-operations-v2.json",
+    "file": "Tests/Fixtures/37-file-resource-operations-v2.json"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/milvus-io/web-content/master/scripts/apifox-docs/meta/openapi/38-snapshot-operations-v2.json",
+    "file": "Tests/Fixtures/38-snapshot-operations-v2.json"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/milvus-io/web-content/master/LICENSE",
+    "file": "Tests/Fixtures/LICENSE",
+    "unchanged": true
+  }
+]
