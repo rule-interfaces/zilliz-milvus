@@ -1,3 +1,4 @@
+public import JSON
 public import Zilliz_Milvus_Types
 
 extension Zilliz.Milvus.Path.V2.Vectordb.Jobs {
@@ -12,16 +13,24 @@ extension Zilliz.Milvus.Path.V2.Vectordb.Jobs {
 
 extension Zilliz.Milvus.Path.V2.Vectordb.Jobs.Import {
     public func create(
-        _ headers: ZillizMilvusContracts.API.V2.Vectordb.Jobs.Import.Request.CreateHeaders,
-        _ request: ZillizMilvusContracts.API.V2.Vectordb.Jobs.Import.Request.Create
+        collectionName: String,
+        files: [[String]],
+        dbName: String? = nil,
+        partitionName: String? = nil,
+        options: [String: JSON]? = nil,
+        idempotencyKey: String? = nil
     ) async throws(Zilliz.Milvus.Failure) -> ZillizMilvusContracts.API.V2.Vectordb.Jobs.Import.Reply.Create {
-        try await self.contract.v2.vectordb.jobs.`import`.create(headers, request)
+        try await self.contract.v2.vectordb.jobs.`import`.create(
+            ZillizMilvusContracts.API.V2.Vectordb.Jobs.Import.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            ZillizMilvusContracts.API.V2.Vectordb.Jobs.Import.Request.Create(collectionName: collectionName, files: files, dbName: dbName, partitionName: partitionName, options: options)
+        )
     }
 
     public func list(dbName: String? = nil, collectionName: String? = nil) async throws(Zilliz.Milvus.Failure) -> ZillizMilvusContracts.API.V2.Vectordb.Jobs.Import.Reply.List {
         try await self.contract.v2.vectordb.jobs.`import`.list(ZillizMilvusContracts.API.V2.Vectordb.Jobs.Import.Request.List(dbName: dbName, collectionName: collectionName))
     }
 
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func getProgress(jobId: String) async throws(Zilliz.Milvus.Failure) -> ZillizMilvusContracts.API.V2.Vectordb.Jobs.Import.Reply.GetProgress {
         try await self.contract.v2.vectordb.jobs.`import`.getProgress(ZillizMilvusContracts.API.V2.Vectordb.Jobs.Import.Request.GetProgress(jobId: jobId))
     }

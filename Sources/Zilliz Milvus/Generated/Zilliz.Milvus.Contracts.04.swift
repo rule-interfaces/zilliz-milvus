@@ -239,7 +239,7 @@ extension ZillizMilvusContracts.API.V2.Vectordb.Entities.Request {
 }
 
 extension ZillizMilvusContracts.API.V2.Vectordb.Entities.Request {
-    public struct QueryHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct QueryHeaders: Hashable, HTTP.Header.Record {
         public var acceptTypeFloatVectorEncoding: Zilliz.Milvus.Change<ZillizMilvusContracts.API.V2.Vectordb.Entities.Request.QueryHeaders.Values.AcceptTypeFloatVectorEncoding>?
 
         public init(acceptTypeFloatVectorEncoding: Zilliz.Milvus.Change<ZillizMilvusContracts.API.V2.Vectordb.Entities.Request.QueryHeaders.Values.AcceptTypeFloatVectorEncoding>? = nil) {
@@ -300,7 +300,7 @@ extension ZillizMilvusContracts.API.V2.Vectordb.Entities.Request {
 }
 
 extension ZillizMilvusContracts.API.V2.Vectordb.Entities.Request {
-    public struct SearchHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct SearchHeaders: Hashable, HTTP.Header.Record {
         public var acceptTypeFloatVectorEncoding: Zilliz.Milvus.Change<ZillizMilvusContracts.API.V2.Vectordb.Entities.Request.SearchHeaders.Values.AcceptTypeFloatVectorEncoding>?
 
         public init(acceptTypeFloatVectorEncoding: Zilliz.Milvus.Change<ZillizMilvusContracts.API.V2.Vectordb.Entities.Request.SearchHeaders.Values.AcceptTypeFloatVectorEncoding>? = nil) {
@@ -398,7 +398,7 @@ extension ZillizMilvusContracts.API.V2.Vectordb.Entities.Request {
 }
 
 extension ZillizMilvusContracts.API.V2.Vectordb.Entities.Request {
-    public struct HybridSearchHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct HybridSearchHeaders: Hashable, HTTP.Header.Record {
         public var acceptTypeFloatVectorEncoding: Zilliz.Milvus.Change<ZillizMilvusContracts.API.V2.Vectordb.Entities.Request.HybridSearchHeaders.Values.AcceptTypeFloatVectorEncoding>?
 
         public init(acceptTypeFloatVectorEncoding: Zilliz.Milvus.Change<ZillizMilvusContracts.API.V2.Vectordb.Entities.Request.HybridSearchHeaders.Values.AcceptTypeFloatVectorEncoding>? = nil) {
@@ -470,7 +470,7 @@ extension ZillizMilvusContracts.API.V2.Vectordb.Entities.Request {
 }
 
 extension ZillizMilvusContracts.API.V2.Vectordb.Entities.Request {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var acceptTypeFloatVectorEncoding: Zilliz.Milvus.Change<ZillizMilvusContracts.API.V2.Vectordb.Entities.Request.GetHeaders.Values.AcceptTypeFloatVectorEncoding>?
 
         public init(acceptTypeFloatVectorEncoding: Zilliz.Milvus.Change<ZillizMilvusContracts.API.V2.Vectordb.Entities.Request.GetHeaders.Values.AcceptTypeFloatVectorEncoding>? = nil) {
