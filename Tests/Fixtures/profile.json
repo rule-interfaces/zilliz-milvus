@@ -1,4 +1,5 @@
 {
+ "description": "Tests/Fixtures/02-collection-operations.json",
  "operations": {
   "GET /v1/vector/collections": "list",
   "POST /v1/vector/collections/create": "create",
